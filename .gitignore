@@ -1,0 +1,32 @@
+# Python & Virtual Environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# LaTeX build artifacts
+report/latex/*.aux
+report/latex/*.log
+report/latex/*.out
+report/latex/*.toc
+report/latex/*.lof
+report/latex/*.lot
+report/latex/*.fls
+report/latex/*.fdb_latexmk
+report/latex/*.synctex.gz
+report/latex/*.bbl
+report/latex/*.blg
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+
+# Secrets & local temp
+.env
+*.local
