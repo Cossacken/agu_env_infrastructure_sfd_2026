@@ -1,72 +1,27 @@
 %% -*- coding: utf-8 -*-
-\documentclass[12pt,a4paper]{scrartcl} 
-\usepackage[utf8]{inputenc}
-\usepackage[english,russian]{babel}
-\usepackage{indentfirst}
-\usepackage{misccorr}
-\usepackage{graphicx}
-\usepackage{amsmath}
+%% Полный академический отчёт по учебной практике АГУ (Тема № 3)
+%% Оформление: ГОСТ 7.32-2017, ГОСТ Р 7.0.100-2018, ГОСТ Р 7.0.5-2008
+%% Сборка: xelatex Work.tex (два прохода) -> Copy-Item Work.pdf ..\report.pdf
+
+\documentclass[a4paper,14pt]{extarticle}
+\input{gost_preamble}
+
 \begin{document}
-\section{Что должно быть в отчете?}
-\label{sec:intro}
 
-% Что должно быть во введении
-\begin{enumerate}
- \item Формулировка задачи
- \item Описание проблемы, список источников данных
- \item Анализ датасета, включая код
- \item Графики и выводы
- \item Список литературы
-\end{enumerate}
+% Титульный лист (страница 1 без номера)
+\input{title_content}
 
-\section{Ход работы}
-\label{sec:exp}
+% Структурные элементы: РЕФЕРАТ, СОДЕРЖАНИЕ, ПЕРЕЧЕНЬ СОКРАЩЕНИЙ, ВВЕДЕНИЕ
+\input{sections/00_frontmatter}
 
-\subsection{Код приложения}
-\label{sec:exp:code}
-\begin{verbatim}
-int main(void)
-{
-int i, j;
+% Основная часть (Разделы 1–5)
+\input{sections/01_problem_and_sources}
+\input{sections/02_dataset_and_eda}
+\input{sections/03_llm_benchmark_and_ensemble}
+\input{sections/04_shap_ablation_hypotheses}
+\input{sections/05_ufo_analysis_and_recommendations}
 
-for (i=0; i<3; ++i) {
-for (j=0; j<3; ++j) printf("%f", i+j);
-}
-
-return 0;
-}
-\end{verbatim}
-
-\subsection{Пример формулы}
-\label{sec:mathexample}
-
-Решение квадратного уравнения \(ax^2+bx+c=0\):
-\begin{equation}\label{eq:solv}
- x_{1,2}=\frac{-b\pm\sqrt{b^2-4ac}}{2a}
-\end{equation}
-
-Можно сослаться на уравнение~\eqref{eq:solv}.
-
-\section{Пример вставки изображения}
-\label{sec:picexample}
-\begin{figure}[h]
-	\centering
-	\includegraphics[width=0.4\textwidth]{parabola.jpg}
-	\caption{Парабола}\label{fig:par}
-\end{figure}
-
-Пример параболы представлен на рис.~\ref{fig:par}.
-
-\section{Пример библиографических ссылок}
-
-Для изучения «внутренностей» \TeX{} необходимо 
-изучить~\cite{Knuth-2003}, а для использования \LaTeX{} лучше
-почитать~\cite{Lvovsky-2003, Voroncov-2005}.
-
-\begin{thebibliography}{9}
-\bibitem{Knuth-2003}Кнут Д.Э. Всё про \TeX. \newblock --- Москва: Изд. Вильямс, 2003 г. 550~с.
-\bibitem{Lvovsky-2003}Львовский С.М. Набор и верстка в системе \LaTeX{}. \newblock --- 3-е издание, исправленное и дополненное, 2003 г.
-\bibitem{Voroncov-2005}Воронцов К.В. \LaTeX{} в примерах. 2005 г.
-\end{thebibliography}
+% ЗАКЛЮЧЕНИЕ и СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ
+\input{sections/06_conclusion_and_refs}
 
 \end{document}

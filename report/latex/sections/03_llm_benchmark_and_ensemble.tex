@@ -1,0 +1,208 @@
+% =============================================================================
+% Раздел 3. Сравнительный бенчмарк шести нейросетей и мета-ансамбль (H4)
+% =============================================================================
+
+\section{Сравнительный эксперимент шести нейросетей и построение мета-ансамбля}
+\label{sec:benchmark}
+
+\subsection{Единый протокол валидации и метрики качества}
+\label{sec:benchmark:protocol}
+
+Для честного, воспроизводимого сравнения моделей машинного обучения, предложенных независимыми большими языковыми моделями (нейросетями), разработан единый оценочный стенд \texttt{src/benchmark\_eval.py} и самодостаточный технический бриф \texttt{ai/benchmark\_prompt.md}. Все шесть нейросетей — \textbf{Gemini, Claude, DeepSeek, GPT, GigaChat, Kimi} (расширенный состав относительно исходных пяти: Qwen заменён на Claude, дополнительно включён GPT) — получили идентичную постановку задачи, одинаковые 37 чистых признаков и контракт функции \texttt{build\_model()}.
+
+Валидация всех моделей проводилась на строго идентичных разбиениях (\texttt{RANDOM\_STATE = 42}) по двум взаимодополняющим схемам:
+\begin{itemize}
+  \item \textbf{\texttt{KFold(n\_splits=5, shuffle=True, random\_state=42)}} — базовая кросс-валидация на всей выборке из 399 городов РФ;
+  \item \textbf{\texttt{GroupKFold(n\_splits=5)} по полю \texttt{region\_name}} — строгий пространственный контроль, при котором все города одного субъекта РФ попадают целиком либо в обучение, либо в валидацию, что исключает запоминание региональных профилей и проверяет переносимость модели на «невидимые» субъекты РФ.
+\end{itemize}
+
+Поскольку $y_i = \ln(1 + N^{\text{ЭЗС}}_{15,i}) \ge 0$, для всех прогнозов применялось отсечение снизу $\hat{y}_i = \max(0, \tilde{y}_i)$. Оценка качества выполнялась по четырём стандартным метрикам регрессии~\eqref{eq:metrics_rmse}–\eqref{eq:metrics_r2}:
+\begin{equation}
+\label{eq:metrics_rmse}
+\mathrm{RMSE} = \sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i - \hat{y}_i)^2}, \qquad \mathrm{MAE} = \frac{1}{n}\sum_{i=1}^{n}|y_i - \hat{y}_i|,
+\end{equation}
+\begin{equation}
+\label{eq:metrics_r2}
+\mathrm{MedAE} = \operatorname*{median}_{i=1,\dots,n}|y_i - \hat{y}_i|, \qquad R^2 = 1 - \frac{\sum_{i=1}^{n}(y_i - \hat{y}_i)^2}{\sum_{i=1}^{n}(y_i - \bar{y})^2},
+\end{equation}
+\noindent где $n = 399$ — объём выборки городов;
+$y_i$ и $\hat{y}_i$ — фактическое и вневыборочное (OOF) предсказанное значения целевой переменной для города $i$;
+$\bar{y} = \frac{1}{n}\sum_{i=1}^{n} y_i$ — выборочное среднее целевой переменной.
+
+\subsection{Архитектуры моделей шести нейросетей и феномен конвергенции}
+\label{sec:benchmark:models}
+
+Примечательным методологическим открытием эксперимента стало то, что \textbf{все шесть нейросетей независимо друг от друга идентифицировали проблему избытка нулей (54,4\%) и выбрали двухэтапную Hurdle-архитектуру} (барьерную модель Крэгга~\cite{cragg_1971}), моделирующую вероятность наличия станций и их условное число раздельно:
+\begin{equation}
+\label{eq:hurdle}
+\hat{y}_{\text{hurdle}}(\mathbf{x}) = \hat{P}(y > 0 \mid \mathbf{x}) \cdot \hat{E}\bigl[y \mid y > 0, \mathbf{x}\bigr],
+\end{equation}
+\noindent где $\hat{P}(y > 0 \mid \mathbf{x})$ — оценка вероятности наличия хотя бы одной ЭЗС в радиусе 15~км (этап бинарной классификации);
+$\hat{E}[y \mid y > 0, \mathbf{x}]$ — прогноз логарифма числа ЭЗС на подвыборке городов с $y > 0$ (этап условной регрессии).
+
+При общей барьерной идее реализации шести ИИ существенно различались по выбору базовых алгоритмов, регуляризации и инженерии признаков:
+\begin{itemize}
+  \item \textbf{Gemini} (\texttt{model\_gemini.py}): гибрид прямой регуляризованной регрессии \texttt{CatBoostRegressor}~\cite{prokhorenkova_2018} (\texttt{depth=4}, \texttt{l2\_leaf\_reg=8}) и двухэтапной hurdle-ветки на CatBoost ($0{,}60 \cdot \hat{y}_{\text{direct}} + 0{,}40 \cdot \hat{y}_{\text{hurdle}}$) поверх 12 доменных логарифмических и удельных признаков (листинг~\ref{lst:gemini});
+  \item \textbf{Claude} (\texttt{model\_claude.py}): четырёхкомпонентный ансамбль \texttt{HurdleBlend} ($0{,}30\,\text{CatBoost} + 0{,}20\,\text{ExtraTrees} + 0{,}30\,\text{Hurdle} + 0{,}20\,\text{RidgeCV}$), жёсткий отказ от сырых геокоординат \texttt{lat}/\texttt{lon}, винзоризация 1–99\% внутри \texttt{fit()} для линейных ветвей и физическая нижняя граница $\ln(2)$ для условной регрессии при $y > 0$;
+  \item \textbf{DeepSeek} (\texttt{model\_deepseek.py}): чистый \texttt{HurdleEnsemble} на основе \texttt{LogisticRegression} / \texttt{Ridge} (вес 0,65) и \texttt{LightGBM} (вес 0,35) с исключением \texttt{lat}/\texttt{lon} и 9 попарными взаимодействиями;
+  \item \textbf{GPT} (\texttt{model\_gpt.py}): \texttt{HurdleEnsemble} ($0{,}75\,\text{CatBoost} + 0{,}25\,\text{ExtraTrees}$) на обоих этапах поверх 18 доменных признаков (при верификации кода обнаружена и устранена 1-строчная техническая ошибка наследования \texttt{FeatureEngineer} без \texttt{TransformerMixin}; логика модели не изменялась);
+  \item \textbf{GigaChat} (\texttt{model\_gigachat.py}): сверхбыстрая модель (0,38~с) на основе сбалансированной логистической регрессии (\texttt{LogisticRegression}) $\times$ $(0{,}5\,\text{ElasticNet} + 0{,}5\,\text{LightGBM})$ с 6 доменными признаками;
+  \item \textbf{Kimi} (\texttt{model\_kimi.py}): 50\% линейный Hurdle (\texttt{LogReg} $\times$ \texttt{Ridge}) + 50\% бленд (\texttt{LightGBM} + \texttt{CatBoost} + робастный \texttt{HuberRegressor}) с удалением \texttt{lat}/\texttt{lon} и 6 мультиколлинеарных столбцов.
+\end{itemize}
+
+\begin{lstlisting}[caption={Фрагмент реализации гибридной Hurdle-модели участника №~1 (\texttt{src/models/model\_gemini.py})},label={lst:gemini}]
+class GeminiHurdleCatBoostRegressor(BaseEstimator, RegressorMixin):
+    """Гибрид прямой регрессии CatBoost и ветки hurdle (zero-inflated)."""
+    def __init__(self, hurdle_weight: float = 0.40, random_state: int = 42):
+        self.hurdle_weight = hurdle_weight
+        self.random_state = random_state
+
+    def fit(self, X: pd.DataFrame, y):
+        y_arr = np.asarray(y, dtype=float).ravel()
+        y_pos_mask = y_arr > 0.0
+        self.direct_reg_ = CatBoostRegressor(
+            iterations=450, learning_rate=0.03, depth=4, l2_leaf_reg=8.0,
+            subsample=0.80, rsm=0.80, random_seed=self.random_state, verbose=0
+        ).fit(X, y_arr)
+        self.clf_ = CatBoostClassifier(
+            iterations=350, learning_rate=0.03, depth=4, l2_leaf_reg=8.0,
+            random_seed=self.random_state + 1, verbose=0
+        ).fit(X, y_pos_mask.astype(int))
+        self.pos_reg_ = CatBoostRegressor(
+            iterations=350, learning_rate=0.03, depth=4, l2_leaf_reg=10.0,
+            random_seed=self.random_state + 2, verbose=0
+        ).fit(X.loc[y_pos_mask], y_arr[y_pos_mask])
+        return self
+
+    def predict(self, X: pd.DataFrame) -> np.ndarray:
+        p_direct = np.clip(self.direct_reg_.predict(X), 0.0, None)
+        p_pos = self.clf_.predict_proba(X)[:, 1]
+        y_pos = np.clip(self.pos_reg_.predict(X), 0.0, None)
+        return (1.0 - self.hurdle_weight) * p_direct + self.hurdle_weight * (p_pos * y_pos)
+\end{lstlisting}
+
+Коды пяти нейросетей (Gemini, Claude, DeepSeek, GigaChat, Kimi) запустились на стенде без единой ошибки с первого раза; все детали верификации зафиксированы в журнале \texttt{ai/prompt-log.md}.
+
+\subsection{Математическая постановка мета-ансамблей}
+\label{sec:benchmark:ensemble}
+
+Для объединения $K = 6$ независимых моделей и проверки гипотезы~H4 в скрипте \texttt{src/run\_ensemble\_and\_hypotheses.py} реализованы три схемы мета-ансамблирования со строгим подбором весов \textbf{исключительно на обучающих (train) фолдах} внутри каждого из 5 разбиений, что исключает утечку мета-уровня:
+\begin{enumerate}
+  \item \textbf{Простое усреднение (\texttt{Simple Blend}):} $\hat{y}^{\text{SB}}_i = \frac{1}{K}\sum_{k=1}^{K}\hat{y}_{ik}$.
+  \item \textbf{Регуляризованное взвешенное усреднение (\texttt{Weighted Blend + L2}):} подбор вектора весов $\mathbf{w} \in \Delta^{K-1}$ на симплексе методом SLSQP с $L_2$-сжатием к равномерному вектору $\mathbf{w}_0 = (1/K,\dots,1/K)^\top$ (параметр $\lambda = 0,05$) для предотвращения переобучения на малых фолдах (листинг~\ref{lst:ensemble}):
+  \begin{equation}
+  \label{eq:wblend}
+  \mathbf{w}^* = \arg\min_{\substack{w_k \ge 0 \\ \sum_{k=1}^{K} w_k = 1}} \left[ \frac{1}{|T|} \sum_{i \in T} \Bigl(y_i - \sum_{k=1}^{K} w_k \hat{y}_{ik}\Bigr)^2 + \lambda \sum_{k=1}^{K}\Bigl(w_k - \frac{1}{K}\Bigr)^2 \right],
+  \end{equation}
+  \noindent где $T$ — множество индексов обучающего фолда;
+  $\hat{y}_{ik}$ — OOF-прогноз $k$-й базовой нейросети для города $i$;
+  $\lambda = 0,05$ — коэффициент регуляризации весов.
+  \item \textbf{Стекинг с гребневой регрессией (\texttt{RidgeCV Stacking}):} линейная мета-модель Волперта~\cite{wolpert_1992} с автоматическим подбором параметра регуляризации $\alpha$ по внутренней кросс-валидации (медианные значения $\alpha = 1,31$ на \texttt{KFold} и $\alpha = 36,25$ на \texttt{GroupKFold}).
+\end{enumerate}
+
+\begin{lstlisting}[caption={Оптимизация весов мета-ансамбля на симплексе с $L_2$-регуляризацией (\texttt{src/run\_ensemble\_and\_hypotheses.py})},label={lst:ensemble}]
+def _fit_simplex_weights(P_tr: np.ndarray, y_tr: np.ndarray,
+                         l2_shrink: float = 0.05) -> np.ndarray:
+    """Подбирает неотрицательные веса (sum=1) с L2-сжатием к 1/K."""
+    k = P_tr.shape[1]
+    w0 = np.full(k, 1.0 / k, dtype=float)
+
+    def loss(w: np.ndarray) -> float:
+        diff = y_tr - P_tr @ w
+        return float(np.mean(diff * diff) + l2_shrink * np.sum((w - w0) ** 2))
+
+    def grad(w: np.ndarray) -> np.ndarray:
+        return (-2.0 / len(y_tr)) * (P_tr.T @ (y_tr - P_tr @ w)) + 2.0 * l2_shrink * (w - w0)
+
+    res = minimize(
+        loss, w0, jac=grad, method="SLSQP",
+        bounds=[(0.0, 1.0)] * k,
+        constraints=[{"type": "eq", "fun": lambda w: np.sum(w) - 1.0}],
+    )
+    w = np.clip(res.x, 0.0, 1.0)
+    return w / np.sum(w)
+\end{lstlisting}
+
+\subsection{Результаты бенчмарка и проверка гипотезы H4}
+\label{sec:benchmark:results}
+
+Полная сводка метрик всех шести одиночных нейросетей и трёх мета-ансамблей представлена в таблице~\ref{tab:benchmark} и проиллюстрирована на рисунке~\ref{fig:benchmark_comp}.
+
+\begin{table}[H]
+\centering
+\caption{Сравнительные результаты шести нейросетей и трёх мета-ансамблей (399 городов РФ, 37 чистых признаков)}
+\label{tab:benchmark}
+\singlespacing
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}L{3.5cm}C{1.3cm}C{1.3cm}C{1.3cm}C{1.3cm}C{1.3cm}C{1.3cm}C{1.3cm}C{1.1cm}@{}}
+\toprule
+\rowcolor{tblhead}
+\multirow{2}{*}{\textbf{Модель / Мета-ансамбль}} & \multicolumn{4}{c}{\textbf{\texttt{KFold(5)}}} & \multicolumn{3}{c}{\textbf{\texttt{GroupKFold(5)}}} & \textbf{Время,} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-8}
+\rowcolor{tblhead}
+& \textbf{RMSE} & \textbf{MAE} & \textbf{$R^2$} & \textbf{MedAE} & \textbf{RMSE} & \textbf{MAE} & \textbf{$R^2$} & \textbf{с} \\
+\midrule
+\textbf{Gemini} & \textbf{0,5934} & 0,4231 & \textbf{0,7481} & 0,2999 & 0,6678 & 0,4914 & 0,6809 & 11,08 \\
+\textbf{Ensemble: RidgeCV Stacking} & 0,5970 & \textbf{0,4119} & 0,7450 & \textbf{0,2754} & 0,6701 & \textbf{0,4843} & 0,6787 & 0,05 \\
+\textbf{Claude} & 0,5974 & 0,4258 & 0,7446 & 0,3156 & \textbf{0,6610} & 0,4889 & \textbf{0,6874} & 17,18 \\
+\textbf{Ensemble: Weighted Blend} & 0,5974 & 0,4230 & 0,7446 & 0,2865 & 0,6660 & 0,4951 & 0,6826 & 0,05 \\
+\textbf{Ensemble: Simple Blend} & 0,5985 & 0,4297 & 0,7437 & 0,3066 & 0,6654 & 0,4949 & 0,6832 & 0,05 \\
+DeepSeek & 0,6089 & 0,4155 & 0,7347 & 0,2952 & 0,7595 & 0,5258 & 0,5873 & 1,28 \\
+GPT & 0,6199 & 0,4492 & 0,7250 & 0,3145 & 0,6824 & 0,5062 & 0,6668 & 19,83 \\
+GigaChat & 0,6433 & 0,4777 & 0,7039 & 0,3497 & 0,7052 & 0,5336 & 0,6442 & 0,38 \\
+Kimi & 0,6479 & 0,4321 & 0,6996 & 0,2869 & 0,6851 & 0,4976 & 0,6642 & 9,78 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{09_llm_benchmark_comparison.png}
+  \caption{Сравнение шести независимых нейросетей и трёх мета-ансамблей по ошибкам RMSE, MAE и MedAE (гипотеза H4)}
+  \label{fig:benchmark_comp}
+\end{figure}
+
+Анализ таблицы~\ref{tab:benchmark} и парного бутстрэп-теста (10\,000 перевыборок, таблица~\ref{tab:h4_boot}) позволяет сформулировать честный научный вердикт по гипотезе~H4:
+\begin{itemize}
+  \item \textbf{Победа по типичной и медианной ошибке:} мета-ансамбль \texttt{RidgeCV Stacking} (\texttt{Ensemble\_\allowbreak RidgeCV\_\allowbreak Stacking}) превзошёл \textbf{все шесть одиночных моделей} по \texttt{MAE} (0,4119 на \texttt{KFold} и 0,4843 на \texttt{GroupKFold}) и по \texttt{MedAE} (0,2754 и 0,3411 соответственно), а также снизил межфолдовый разброс $R^2$ ($\mathrm{std} = 0,0447$ против $0,0506$ у Gemini).
+  \item \textbf{Статистическое превосходство над 4 из 6 моделей по RMSE:} \texttt{Weighted Blend} значимо обыгрывает GPT ($p = 0,0081$), GigaChat ($p = 0,0002$) и Kimi ($p = 0,0181$) на \texttt{KFold}, а на строгом пространственном \texttt{GroupKFold} статистически значимо превосходит DeepSeek ($p < 0,0001$, выигрыш $+0,0935$~RMSE), GigaChat ($p = 0,0053$) и Kimi ($p = 0,0086$).
+  \item \textbf{Паритет по RMSE с топ-лидерами и объяснение через эффект Крога–Ведельсбю:} по \texttt{RMSE} с одиночными победителями — \textbf{Gemini} на \texttt{KFold} (0,5934) и \textbf{Claude} на \texttt{GroupKFold} (0,6610) — зафиксирован статистический паритет ($p_{\text{boot}} = 0,39\text{--}0,81$). Причина раскрывается матрицей корреляции остатков (рисунок~\ref{fig:benchmark_corr}): из-за независимой конвергенции лучших нейросетей к hurdle-архитектуре на CatBoost их хвостовые ошибки коррелируют на уровне $r = 0,972\text{--}0,981$. Согласно тождеству Крога–Ведельсбю~\cite{krogh_1995} $E_{\text{ens}} = \bar{E} - \bar{A}$, низкая дисперсия разногласий $\bar{A}$ между лидерами ограничивает дополнительный выигрыш по квадратичной метрике \texttt{RMSE}.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Результаты парного бутстрэп-теста (10\,000 выборок) сравнения \texttt{Weighted Blend} с одиночными нейросетями}
+\label{tab:h4_boot}
+\singlespacing
+\scriptsize
+\begin{tabular}{@{}L{2.0cm}L{2.2cm}C{1.5cm}C{1.5cm}C{1.7cm}C{2.6cm}C{1.7cm}@{}}
+\toprule
+\rowcolor{tblhead}
+\textbf{Протокол} & \textbf{Базовая ИИ} & \textbf{RMSE ИИ} & \textbf{RMSE анс.} & \textbf{Выигрыш} & \textbf{95\% ДИ выигрыша} & \textbf{$p_{\text{boot}}$} \\
+\midrule
+KFold(5) & Gemini & 0,5934 & 0,5974 & $-0,0041$ & $[-0,0173;\;+0,0096]$ & 0,7163 \\
+KFold(5) & Claude & 0,5974 & 0,5974 & $-0,0000$ & $[-0,0141;\;+0,0133]$ & 0,4916 \\
+KFold(5) & DeepSeek & 0,6089 & 0,5974 & $+0,0115$ & $[-0,0110;\;+0,0323]$ & 0,1525 \\
+KFold(5) & GPT & 0,6199 & 0,5974 & $+0,0225$ & $[+0,0043;\;+0,0406]$ & \textbf{0,0081} \\
+KFold(5) & GigaChat & 0,6433 & 0,5974 & $+0,0459$ & $[+0,0201;\;+0,0733]$ & \textbf{0,0002} \\
+KFold(5) & Kimi & 0,6479 & 0,5974 & $+0,0505$ & $[+0,0015;\;+0,1134]$ & \textbf{0,0181} \\
+\midrule
+GroupKFold & Gemini & 0,6678 & 0,6660 & $+0,0018$ & $[-0,0106;\;+0,0144]$ & 0,3914 \\
+GroupKFold & Claude & 0,6610 & 0,6660 & $-0,0050$ & $[-0,0167;\;+0,0064]$ & 0,8055 \\
+GroupKFold & DeepSeek & 0,7595 & 0,6660 & $+0,0935$ & $[+0,0572;\;+0,1355]$ & \textbf{<0,0001} \\
+GroupKFold & GPT & 0,6824 & 0,6660 & $+0,0164$ & $[-0,0055;\;+0,0375]$ & 0,0731 \\
+GroupKFold & GigaChat & 0,7052 & 0,6660 & $+0,0392$ & $[+0,0099;\;+0,0691]$ & \textbf{0,0053} \\
+GroupKFold & Kimi & 0,6851 & 0,6660 & $+0,0190$ & $[+0,0035;\;+0,0345]$ & \textbf{0,0086} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{10_llm_error_correlation_and_weights.png}
+  \caption{Матрица корреляции ошибок шести нейросетей и адаптивное перераспределение весов мета-ансамбля между \texttt{KFold} и \texttt{GroupKFold}}
+  \label{fig:benchmark_corr}
+\end{figure}
+
+Правая панель рисунка~\ref{fig:benchmark_corr} демонстрирует ключевую практическую ценность мета-ансамбля как инструмента управления модельным риском: при переходе от случайной валидации \texttt{KFold} к пространственному контролю \texttt{GroupKFold} алгоритм оптимизации автоматически снизил вес неустойчивой модели DeepSeek с 28,9\% до 2,5\%, перераспределив его в пользу пространственно стабильных моделей Claude (24,7\%), GPT (20,1\%) и Kimi (19,2\%). Таким образом, гипотеза~\textbf{H4 признана частично подтверждённой} (полная победа по \texttt{MAE}, \texttt{MedAE} и устойчивости; статистический паритет по \texttt{RMSE} с лучшей одиночной моделью).

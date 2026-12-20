@@ -1,0 +1,231 @@
+% =============================================================================
+% Единая преамбула академического отчёта по ГОСТ 7.32-2017 и ГОСТ Р 7.0.100-2018
+% Адыгейский государственный университет (АГУ), кафедра АСОИУ, 2026 г.
+% Компилятор: XeLaTeX (TeX Live 2026)
+% =============================================================================
+
+% 1. Геометрия страницы (ГОСТ 7.32-2017, п. 6.1.2):
+%    левое поле 30 мм, правое 15 мм, верхнее 20 мм, нижнее 20 мм
+\usepackage[a4paper, left=30mm, right=15mm, top=20mm, bottom=20mm]{geometry}
+
+% 2. Шрифты и языковая поддержка (XeLaTeX + Times New Roman 14 pt)
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setotherlanguage{english}
+
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Times New Roman}
+\newfontfamily\cyrillicfont{Times New Roman}
+\setsansfont{Arial}
+\newfontfamily\cyrillicfontsf{Arial}
+\setmonofont{Consolas}[Scale=0.82, Ligatures={}]
+\newfontfamily\cyrillicfonttt{Consolas}[Scale=0.82, Ligatures={}]
+
+% 3. Межстрочный интервал, абзацный отступ и выравнивание (ГОСТ 7.32-2017)
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{indentfirst}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\tolerance=1000
+\emergencystretch=1.5em
+
+% 4. Математика, графика, таблицы, цвета
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\graphicspath{{../../outputs/figures/}}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage[table]{xcolor}
+\usepackage{ragged2e}
+\usepackage{lastpage}
+
+\definecolor{codebg}{RGB}{247,248,250}
+\definecolor{codeframe}{RGB}{200,206,214}
+\definecolor{codekw}{RGB}{18,65,120}
+\definecolor{codecomment}{RGB}{95,110,125}
+\definecolor{codestr}{RGB}{15,110,95}
+\definecolor{tblhead}{RGB}{238,242,247}
+
+% 5. Оформление заголовков по ГОСТ 7.32-2017 (п. 6.2)
+%    — Разделы с новой страницы, полужирным 14 pt, отступ 1,25 см, без точки
+%    — Подразделы полужирным 14 pt, отступ 1,25 см, без точки
+\usepackage{titlesec}
+
+\titleformat{\section}[block]
+  {\normalfont\normalsize\bfseries\RaggedRight\hyphenpenalty=10000\exhyphenpenalty=10000}
+  {\hspace{1.25cm}\thesection\hspace{0.5em}}
+  {0pt}
+  {}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+
+\titleformat{\subsection}[block]
+  {\normalfont\normalsize\bfseries\RaggedRight\hyphenpenalty=10000\exhyphenpenalty=10000}
+  {\hspace{1.25cm}\thesubsection\hspace{0.5em}}
+  {0pt}
+  {}
+\titlespacing*{\subsection}{0pt}{14pt}{8pt}
+
+\titleformat{\subsubsection}[block]
+  {\normalfont\normalsize\bfseries\RaggedRight\hyphenpenalty=10000\exhyphenpenalty=10000}
+  {\hspace{1.25cm}\thesubsubsection\hspace{0.5em}}
+  {0pt}
+  {}
+\titlespacing*{\subsubsection}{0pt}{10pt}{6pt}
+
+% Каждый крупный раздел 1-го уровня начинается с новой страницы
+\let\oldsection\section
+\renewcommand{\section}{\clearpage\oldsection}
+
+% Макрос для структурных элементов по ГОСТ 7.32-2017 (РЕФЕРАТ, ВВЕДЕНИЕ и т. д.)
+\newcommand{\gostchapter}[1]{%
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{section}{#1}%
+  \begin{center}
+    \normalsize\bfseries #1
+  \end{center}
+  \vspace{8pt}
+}
+
+% 6. Оглавление по ГОСТ (отточия, 14 pt, без жирного на подразделах)
+\usepackage{tocloft}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsecpagefont}{\normalfont}
+\renewcommand{\cftsubsecfont}{\normalfont}
+\renewcommand{\cftsubsecpagefont}{\normalfont}
+\setlength{\cftbeforesecskip}{4pt}
+\setlength{\cftbeforesubsecskip}{2pt}
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsubsecindent}{1.25cm}
+\renewcommand{\cftsecaftersnum}{\hspace{0.4em}}
+\renewcommand{\cftsubsecaftersnum}{\hspace{0.4em}}
+
+% 7. Оформление подписей рисунков и таблиц (ГОСТ 7.32-2017, п. 6.5–6.6)
+\usepackage{caption}
+\DeclareCaptionLabelSeparator{gostdash}{~—~}
+
+\captionsetup[figure]{
+  name=Рисунок,
+  labelsep=gostdash,
+  justification=centering,
+  singlelinecheck=false,
+  font={normalfont,small},
+  skip=6pt
+}
+
+\captionsetup[table]{
+  name=Таблица,
+  labelsep=gostdash,
+  justification=raggedright,
+  singlelinecheck=false,
+  font={normalfont,small},
+  skip=6pt
+}
+
+% 8. Оформление перечней по ГОСТ (длинное тире, абзацный отступ 1,25 см)
+\usepackage{enumitem}
+\setlist[itemize]{
+  label=—,
+  leftmargin=*,
+  itemindent=1.25cm,
+  labelsep=0.5em,
+  topsep=4pt,
+  itemsep=2pt,
+  parsep=0pt
+}
+\setlist[enumerate]{
+  leftmargin=*,
+  itemindent=1.25cm,
+  labelsep=0.5em,
+  topsep=4pt,
+  itemsep=2pt,
+  parsep=0pt
+}
+
+% 9. Оформление листингов кода (Python, UTF-8 через XeLaTeX)
+\usepackage{listings}
+\renewcommand{\lstlistingname}{Листинг}
+\captionsetup[lstlisting]{
+  labelsep=gostdash,
+  justification=raggedright,
+  singlelinecheck=false,
+  font={normalfont,small},
+  skip=4pt
+}
+\lstdefinestyle{gostpython}{
+  language=Python,
+  basicstyle=\ttfamily\footnotesize\singlespacing,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{codeframe},
+  numbers=left,
+  numberstyle=\tiny\color{codecomment},
+  numbersep=8pt,
+  xleftmargin=18pt,
+  xrightmargin=4pt,
+  framexleftmargin=14pt,
+  breaklines=true,
+  breakatwhitespace=true,
+  showstringspaces=false,
+  tabsize=4,
+  keywordstyle=\bfseries\color{codekw},
+  commentstyle=\itshape\color{codecomment},
+  stringstyle=\color{codestr},
+  extendedchars=true,
+  keepspaces=true,
+  aboveskip=8pt,
+  belowskip=8pt
+}
+\lstset{style=gostpython}
+
+% 10. Ссылки и PDF-метаданные (чёрный цвет ссылок по ГОСТ)
+\usepackage[unicode=true, hidelinks, bookmarks=true, bookmarksopen=true, bookmarksnumbered=true]{hyperref}
+\hypersetup{
+  pdftitle={Отчет по учебной практике: Электромобили и зарядная инфраструктура в России и ЮФО},
+  pdfauthor={Вощетинский Владислав Анатольевич},
+  pdfsubject={Учебная практика АГУ, кафедра АСОИУ, группа 3ИВТ\_ТИИ, 2026},
+  pdfkeywords={электромобили, зарядная инфраструктура, ЭЗС, ЮФО, Республика Адыгея, машинное обучение, SHAP, ансамбль нейросетей}
+}
+
+% 11. Нумерация страниц: по центру внизу, без номера на титульном листе
+\pagestyle{plain}
+
+% Вспомогательный тип колонок таблиц с выравниванием по центру / левому краю
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\Centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\RaggedLeft\arraybackslash}p{#1}}
+
+% Единый стиль библиографического списка без стандартного заголовка \section*
+\makeatletter
+\renewenvironment{thebibliography}[1]
+     {\list{\@biblabel{\@arabic\c@enumiv}}%
+           {\settowidth\labelwidth{\@biblabel{#1}}%
+            \leftmargin\labelwidth
+            \advance\leftmargin\labelsep
+            \itemsep 4pt
+            \parsep 0pt
+            \@openbib@code
+            \usecounter{enumiv}%
+            \let\p@enumiv\@empty
+            \renewcommand\theenumiv{\@arabic\c@enumiv}}%
+      \sloppy
+      \clubpenalty4000
+      \@clubpenalty \clubpenalty
+      \widowpenalty4000%
+      \sfcode`\.\@m}
+     {\def\@noitemerr
+       {\@latex@warning{Empty `thebibliography' environment}}%
+      \endlist}
+\makeatother
