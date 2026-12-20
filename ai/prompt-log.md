@@ -51,3 +51,87 @@
   - Первичные результаты по H1–H3: подтверждены значимые положительные связи `target_log_ezs` с масштабом города (`fuel_stations_15km` ρ=+0.66, `log_population` ρ=+0.49), ВРП/душу (ρ=+0.27) и правовым блоком (`pilot_3835r_wave` ρ=+0.24, `legal_incentive_index` ρ=+0.24), тогда как климат и инсоляция имеют отрицательную корреляцию (ρ=-0.09 и ρ=-0.22). Критерий Манна–Уитни: 1-я волна 3835-р vs вне пилота (`p = 2.31e-4`, `r = 0.338`), полная налог. льгота 0 ₽ vs нет (`p = 4.52e-5`), тогда как частичная льгота ≤150–272 л.с. статистически не значима (`p = 0.164`). Выявлен феномен 4 быстрых DC-станций Адыгеи в горном кластере Лаго-Наки при 0 ЭЗС в Майкопе.
 - **Проверка и ручные правки:** (1) Выявлена и очищена примесь вики-сноски `" не призн."` в 17 городах Крыма и Севастополя; (2) дополнены официальные данные Росстата 2024 по автомобилизации Крыма (252) и Севастополя (281); (3) исключена 1 пограничная вне-крымская точка из `ezs_points_ufo.csv` (100% согласованность сумм 103 ЭЗС и 37 DC между всеми витринами); (4) проведён визуальный аудит всех 8 PNG-графиков и устранены наложения заголовков/подписей на графиках 05, 06 и 08.
 - **Артефакты:** `src/build_processed_datasets.py`, `src/create_eda_notebook.py`, `data/processed/dataset.csv`, `data/processed/regions_rf_summary.csv`, `data/processed/ufo_profile.csv`, `data/processed/ezs_points_ufo.csv`, `notebooks/01_preprocessing_and_fe.ipynb`, `notebooks/02_eda_and_ufo_analysis.ipynb`, `outputs/metrics/eda_hypothesis_tests.csv`, `outputs/figures/01_ezs_distribution_rf_vs_ufo.png` — `08_climate_solar_vs_ezs.png`, `data/sources.md`, `docs/STATUS.md`.
+
+### [2026-12-20] — Этап 3, Шаг 3.1 (Оценочный стенд, промпт-бриф и модель №1 Gemini) — Gemini (Antigravity)
+- **Цель:** Развернуть единый воспроизводимый оценочный стенд (`src/benchmark_eval.py`) с жёсткой защитой от утечки таргета и идентификаторов, подготовить самодостаточный промпт-бриф `ai/benchmark_prompt.md` для 4 внешних нейросетей (DeepSeek, Qwen, GigaChat, Kimi) и прогнать первую модель участника №1 (**Gemini**).
+- **Промпт:** Создать `src/benchmark_eval.py` (`RANDOM_STATE=42`, двойная валидация `KFold(5)` + `GroupKFold(5 по region_name)`, клиппинг `>= 0`, метрики `RMSE`, `MAE`, `R2`, `MedAE`, сохранение OOF и сводной таблицы), подготовить `ai/benchmark_prompt.md` под контракт `build_model()`, реализовать и протестировать модель Gemini.
+- **Полученный результат:**
+  - Создан стенд `src/benchmark_eval.py`: автоматически отсекает и проверяет через `assert` все 5 колонок утечки (`ezs_count_15km`, `ezs_fast_dc_15km`, `ezs_ports_15km`, `ezs_per_100k_pop`, `ezs_per_100_fuel`) и 4 идентификатора (`city_name`, `region_name`, `federal_district`, `is_ufo`), оставляя ровно 37 чистых числовых признаков; формирует детерминированные фолды `KFold(5)` и `GroupKFold(5 по region_name)`, клиппирует предсказания `>= 0.0`, сохраняет OOF в `outputs/metrics/oof_<slug>.csv` и обновляет рейтинг `outputs/metrics/benchmark_summary.csv`.
+  - Подготовлен компактный самодостаточный промпт-бриф `ai/benchmark_prompt.md` с точным описанием 37 признаков, специфики выборки (`n=399`, 54,4% нулей, групповая структура 85 регионов), доступных пакетов и строгого контракта `build_model()`.
+  - Реализована модель №1 (`src/models/model_gemini.py`, `Hurdle-Hybrid CatBoost + Domain FE`): доменные лог/удельные признаки внутри пайплайна + гибрид прямой `CatBoostRegressor` (`depth=4, l2_leaf_reg=8`) и двухэтапной hurdle-ветки `P(y>0) * E[y|y>0]`.
+  - Результаты **Gemini** на стенде (время 11.08 сек. на обе схемы CV):
+    - `KFold(5)`: `RMSE = 0.5934` (`0.5840 ± 0.1155`), `MAE = 0.4231`, `R2 = 0.7481`, `MedAE = 0.2999`;
+    - `GroupKFold(5 по region_name)`: `RMSE = 0.6678` (`0.6663 ± 0.0482`), `MAE = 0.4914`, `R2 = 0.6809`, `MedAE = 0.3622`.
+- **Проверка и ручные правки:** Пройдены автотесты защиты от утечки (попытка передать любую из 10 запрещённых колонок вызывает `ValueError`), детерминированности фолдов и отсутствия пересечения субъектов РФ между train/val в `GroupKFold`; проверены диапазоны OOF-предсказаний (`>= 0`, 0 `NaN`) и отсутствие мусорной папки `catboost_info/`.
+- **Артефакты:** `src/benchmark_eval.py`, `src/models/__init__.py`, `src/models/model_gemini.py`, `ai/benchmark_prompt.md`, `outputs/metrics/oof_gemini.csv`, `outputs/metrics/benchmark_summary.csv`, `docs/STATUS.md`, `ai/prompt-log.md`.
+
+### [2026-12-20] — Этап 3, Шаг 3.2 (Модель №2 DeepSeek) — DeepSeek
+- **Цель:** Получить независимую регрессионную модель от **DeepSeek** по единому брифу `ai/benchmark_prompt.md` и прогнать её на едином стенде `src/benchmark_eval.py`.
+- **Промпт:** Единый промпт-бриф `ai/benchmark_prompt.md` (без вложений, без модификаций).
+- **Полученный результат:**
+  - DeepSeek предложил двухэтапную hurdle-модель `HurdleEnsemble` (`P(y>0) * E[y|y>0]`): на этапе классификации блендинг `LogisticRegression(C=0.5)` (вес 0.65) + `LGBMClassifier` (`num_leaves=7, max_depth=4`), на этапе регрессии по `y > 0` блендинг `Ridge(alpha=5.0)` (вес 0.65) + `LGBMRegressor`. Сырые `lat`/`lon` исключены; добавлены логарифмы скошенных признаков и 9 взаимодействий.
+  - Результаты **DeepSeek** на стенде (время обучения 1.28 сек.):
+    - `KFold(5)`: `RMSE = 0.6089` (`0.6013 ± 0.1053`), `MAE = 0.4155`, `R2 = 0.7347`, `MedAE = 0.2952`;
+    - `GroupKFold(5 по region_name)`: `RMSE = 0.7595` (`0.7518 ± 0.1184`), `MAE = 0.5258`, `R2 = 0.5873`, `MedAE = 0.4035`.
+  - Примечательный результат: по `MAE` (`0.4155` vs `0.4231`) и `MedAE` (`0.2952` vs `0.2999`) на `KFold(5)` DeepSeek обошёл Gemini за счёт чистой hurdle-структуры, но на пространственном `GroupKFold` просел из-за линейной экстраполяции `Ridge` на «невидимых» регионах — отличное разнообразие ошибок для будущего мета-ансамбля (H4).
+- **Проверка и ручные правки:** Код запустился **с первого раза без единой ошибки**. Логика FE и модели не менялась; стандартизировано только поле `MODEL_META["model_name"] = "DeepSeek"` для единого имени файла `oof_deepseek.csv`.
+- **Артефакты:** `src/models/model_deepseek.py`, `outputs/metrics/oof_deepseek.csv`, `outputs/metrics/benchmark_summary.csv`, `ai/prompt-log.md`.
+
+### [2026-12-20] — Этап 3, Шаг 3.3 (Модель №3 GigaChat) — GigaChat
+- **Цель:** Получить независимую регрессионную модель от **GigaChat** по единому брифу `ai/benchmark_prompt.md` и прогнать её на едином стенде `src/benchmark_eval.py`.
+- **Промпт:** Единый промпт-бриф `ai/benchmark_prompt.md` (без вложений, без модификаций).
+- **Полученный результат:**
+  - GigaChat предложил двухэтапную hurdle-модель `HurdleModel`: `LogisticRegression(C=0.3, class_weight="balanced")` для `P(y>0)` × блендинг `0.5 * ElasticNet(alpha=1.0, l1_ratio=0.5)` + `0.5 * LGBMRegressor(max_depth=5, num_leaves=16, reg_alpha=5, reg_lambda=5)` на положительных строках, плюс 6 инженерных признаков (`fuel/pop`, `temp_jul - temp_jan`, `is_capital * log_population`, `log1p(dist_moscow)`, `cold * solar`, `tanh(fuel/10)`).
+  - Результаты **GigaChat** на стенде (время обучения 0.38 сек.):
+    - `KFold(5)`: `RMSE = 0.6433` (`0.6343 ± 0.1177`), `MAE = 0.4777`, `R2 = 0.7039`, `MedAE = 0.3497`;
+    - `GroupKFold(5 по region_name)`: `RMSE = 0.7052` (`0.7027 ± 0.0662`), `MAE = 0.5335`, `R2 = 0.6442`, `MedAE = 0.4093`.
+  - Примечательный результат: за счёт сильной L1+L2 регуляризации `ElasticNet` GigaChat показал **2-й лучший результат на строгом пространственном `GroupKFold` (`0.7052`, обогнав DeepSeek на 0.054 RMSE)**, хотя на `KFold` уступил из-за сильного сжатия весов (`alpha=1.0`) и `class_weight="balanced"`.
+- **Проверка и ручные правки:** Код запустился **с первого раза без единой ошибки** (выведено лишь безобидное `FutureWarning` от sklearn 1.9 о `n_jobs=1` в `LogisticRegression`). Проверено точное совпадение позиционных индексов колонок в `FeatureEngineer` с `FEATURE_COLS`. Логика модели не менялась; стандартизировано только поле `MODEL_META["model_name"] = "GigaChat"` для единого имени `oof_gigachat.csv`.
+- **Артефакты:** `src/models/model_gigachat.py`, `outputs/metrics/oof_gigachat.csv`, `outputs/metrics/benchmark_summary.csv`, `ai/prompt-log.md`.
+
+### [2026-12-20] — Этап 3, Шаг 3.4 (Модель №4 Kimi) — Kimi
+- **Цель:** Получить независимую регрессионную модель от **Kimi** по единому брифу `ai/benchmark_prompt.md` и прогнать её на едином стенде `src/benchmark_eval.py`.
+- **Промпт:** Единый промпт-бриф `ai/benchmark_prompt.md` (без вложений, без модификаций).
+- **Полученный результат:**
+  - Kimi предложил гибридную модель `EVEnsembleRegressor`: 50% Hurdle (`LogisticRegression(C=0.5) * Ridge(alpha=5.0)` на `y > 0`) + 50% блендинг (`0.4*LGBMRegressor + 0.35*CatBoostRegressor + 0.25*HuberRegressor`). FE: `log1p` для расстояний до Москвы и М-4, жёсткое удаление `lat`/`lon` и 6 мультиколлинеарных колонок.
+  - Результаты **Kimi** на стенде (время обучения 9.78 сек.):
+    - `KFold(5)`: `RMSE = 0.6479` (`0.6278 ± 0.1774`), `MAE = 0.4321`, `R2 = 0.6996`, `MedAE = 0.2869`;
+    - `GroupKFold(5 по region_name)`: `RMSE = 0.6851` (`0.6819 ± 0.0720`), `MAE = 0.4976`, `R2 = 0.6642`, `MedAE = 0.3565`.
+  - Примечательный результат: **Kimi** показал **лучшую медианную ошибку `MedAE` среди всех 4 моделей на обеих схемах CV** (`0.2869` на KFold и `0.3565` на GroupKFold) и вышел на **2-е место по `GroupKFold RMSE` (`0.6851`)**, подтвердив пользу удаления `lat`/`lon` и добавления робастной регрессии Хубера; более высокий разброс на `KFold RMSE` (`±0.1774`) объясняется чувствительностью линейных компонент к нелогарифмированному `fuel_stations_15km` на городах-выбросах.
+- **Проверка и ручные правки:** Код запустился **с первого раза без единой ошибки**. Логика модели и FE не менялась; стандартизировано только поле `MODEL_META["model_name"] = "Kimi"` для единого имени файла `oof_kimi.csv`.
+- **Артефакты:** `src/models/model_kimi.py`, `outputs/metrics/oof_kimi.csv`, `outputs/metrics/benchmark_summary.csv`, `ai/prompt-log.md`.
+
+### [2026-12-20] — Этап 3, Шаг 3.5 (Модель №5 Claude) — Claude
+- **Цель:** Получить независимую регрессионную модель от **Claude** по единому брифу `ai/benchmark_prompt.md` (вместо Qwen по решению пользователя; опционально дополнительно будет рассмотрен GPT) и прогнать её на едином стенде `src/benchmark_eval.py`.
+- **Промпт:** Единый промпт-бриф `ai/benchmark_prompt.md` (без вложений, без модификаций).
+- **Полученный результат:**
+  - Claude предложил четырёхкомпонентный ансамбль `HurdleBlendRegressor`: `0.30*CatBoost(depth=4, l2=10)` + `0.20*ExtraTrees(300)` + `0.30*Hurdle(ET/LogReg × ET/RidgeCV с нижней границей ln(2))` + `0.20*RidgeCV`. FE: логарифмы масштабов, `fuel_per_capita = log_fuel - log_pop`, винзоризация 1–99% для линейных моделей внутри `fit()`, удаление `lat`/`lon`, `population` и 7 коллинеарных признаков.
+  - Результаты **Claude** на стенде (время обучения 17.18 сек.):
+    - `KFold(5)`: `RMSE = 0.5974` (`0.5885 ± 0.1129`), `MAE = 0.4258`, `R2 = 0.7446`, `MedAE = 0.3156`;
+    - `GroupKFold(5 по region_name)`: `RMSE = 0.6610` (`0.6594 ± 0.0508`), `MAE = 0.4889`, `R2 = 0.6874`, `MedAE = 0.3646`.
+  - Примечательный результат: **Claude вышел на 1-е место по строгому пространственному `GroupKFold`** (`RMSE = 0.6610`, `MAE = 0.4889`, `R2 = 0.6874`), опередив Gemini (`0.6678`), и занял 2-е место по `KFold RMSE` (`0.5974`). Винзоризация 1–99%, отказ от `lat`/`lon`, ExtraTrees и физическая нижняя граница `ln(2)` для `y > 0` дали лучшую устойчивость на «невидимых» регионах.
+- **Проверка и ручные правки:** Код запустился **с первого раза без единой ошибки**. Логика модели и FE не менялась; стандартизировано только поле `MODEL_META["model_name"] = "Claude"` для единого имени файла `oof_claude.csv`.
+- **Артефакты:** `src/models/model_claude.py`, `outputs/metrics/oof_claude.csv`, `outputs/metrics/benchmark_summary.csv`, `ai/prompt-log.md`.
+
+### [2026-12-20] — Этап 3, Шаг 3.6 (Модель №6 GPT) — GPT
+- **Цель:** Получить независимую регрессионную модель от **GPT** по единому брифу `ai/benchmark_prompt.md` и прогнать её на едином стенде `src/benchmark_eval.py`.
+- **Промпт:** Единый промпт-бриф `ai/benchmark_prompt.md` (без вложений, без модификаций).
+- **Полученный результат:**
+  - GPT предложил двухэтапную hurdle-модель `HurdleEnsemble`: на классификации `P(y>0)` и на положительной регрессии `E[y|y>0]` блендинг `0.75 * CatBoost(depth=4, l2=8..10)` + `0.25 * ExtraTrees(180, max_depth=5)` поверх 18 инженерных признаков (`fe_fuel_per_100k`, `fe_ev_savings_income`, `fe_legal_parking`, `fe_m4_interaction` и др.).
+  - Результаты **GPT** на стенде (время обучения 19.83 сек.):
+    - `KFold(5)`: `RMSE = 0.6199` (`0.6091 ± 0.1268`), `MAE = 0.4491`, `R2 = 0.7250`, `MedAE = 0.3145`;
+    - `GroupKFold(5 по region_name)`: `RMSE = 0.6824` (`0.6814 ± 0.0422` — минимальный разброс по фолдам среди всех 6 моделей!), `MAE = 0.5062`, `R2 = 0.6668`, `MedAE = 0.3667`.
+- **Проверка и ручные правки:** При первом запуске поймана и исправлена техническая ошибка: класс `FeatureEngineer` наследовался от `BaseEstimator` без `TransformerMixin`, из-за чего падал вызов `.fit_transform(X)` в `HurdleEnsemble.fit()`. Добавлен `TransformerMixin` (1 строка, логика FE и модели не менялась) и стандартизировано `MODEL_META["model_name"] = "GPT"` для единого имени `oof_gpt.csv`. После правки модель отработала чисто.
+- **Артефакты:** `src/models/model_gpt.py`, `outputs/metrics/oof_gpt.csv`, `outputs/metrics/benchmark_summary.csv`, `ai/prompt-log.md`.
+
+### [2026-12-20] — Этап 3, Шаг 3.2 (Мета-ансамбль 6 ИИ, абляция H1, OOF TreeSHAP/PDP H1–H2, остатки и кластеры ЮФО H3, графики и ноутбуки) — Gemini (Antigravity)
+- **Цель:** Завершить Этап 3 в полном объёме: построить и провалидировать 3 мета-ансамбля 6 нейросетей (H4), провести абляционный тест и OOF TreeSHAP/PDP (H1–H2), рассчитать OOF-остатки и кластеризацию 96 городов ЮФО (H3), экспортировать 7 публикационных графиков 300 DPI (`09_`–`15_`) и собрать выполненные Jupyter-ноутбуки `03_*` и `04_*`.
+- **Промпт:** Переход к Шагу 3.2 с итоговым составом из 6 независимых нейросетей (`Gemini, Claude, DeepSeek, GPT, GigaChat, Kimi`).
+- **Полученный результат:**
+  - **H4 (Мета-ансамбли):** построены 3 строго out-of-fold мета-ансамбля без утечки (`Simple Blend`, регуляризованный `Weighted Blend + L2 (lam=0.05)`, `RidgeCV Stacking`). `Ensemble_RidgeCV_Stacking` превзошёл **все 6 одиночных ИИ** по `MAE` (`0.4119` KFold / `0.4843` GroupKFold) и `MedAE` (`0.2754` / `0.3411`); `Ensemble_Weighted_Blend (L2)` дал лучший сбалансированный `RMSE` (`0.5974 / 0.6660`, статистически значимо лучше GPT, GigaChat, Kimi на KFold и DeepSeek, GigaChat, Kimi на GroupKFold) и статистический паритет с лидерами **Gemini** (`0.5934 / 0.6678`) и **Claude** (`0.5974 / 0.6610`) вследствие высокой корреляции хвостовых ошибок (`r = 0.90–0.98`). Вердикт H4: **частично подтверждена** (подтверждена по MAE/MedAE и робастности; паритет по RMSE).
+  - **H1 (Абляция + OOF TreeSHAP):** Набор A (энергетика/климат, 9 призн.) даёт `R² = 0.372` (`GroupKFold 0.206`), Набор C (полный, 37 призн.) — `R² = 0.736` (`0.653`), проверено на двух семействах (`CatBoostRegressor` и `ExtraTreesRegressor`). По честному OOF TreeSHAP суммарный вклад **«Экономика + Право» (`18.1% + 8.3% = 26.4%`) в 2,22× выше «Энергетики и климата» (`11.9%`)** при базовом масштабе города `61.7%`. Вердикт H1: **подтверждена**.
+  - **H2 (Правовые рычаги):** `pilot_3835r_wave` занял **3-е место по SHAP среди всех 37 признаков РФ** (`mean |SHAP| = 0.0521`), 5-fold PDP-эффект 1-й волны 3835-р (`+0.121`) в **4,6× сильнее** налоговой льготы (`+0.026`). Вердикт H2: **подтверждена** (с уточнением поглощения `on_m4_don` плотностью АЗС).
+  - **H3 (ЮФО):** рассчитаны OOF-остатки для всех 96 городов ЮФО (сильный дефицит: Астрахань `z=-1.91`, Ростов-на-Дону `z=-1.51`, Таганрог, Армавир, Шахты; умеренный дефицит: Адыгейск `z=-0.75`, Майкоп `z=-0.64`; профицит: Волгоград, Сочи, Анапа, Краснодар) и выполнена K-Means кластеризация (`K=5`, `Silhouette=0.314`, `DB=1.17`). Вердикт H3: **подтверждена**.
+  - Сгенерированы и визуально проаудированы 7 графиков 300 DPI (`outputs/figures/09_`–`15_`), выполнены оба ноутбука (`notebooks/03_llm_benchmark_and_ensemble.ipynb` и `notebooks/04_shap_and_hypotheses.ipynb`) в `.venv`.
+- **Проверка и ручные правки:** (1) Устранён неподдерживаемый аргумент `positive=True` у `RidgeCV` в sklearn 1.9; (2) добавлено L2-сжатие (`lam=0.05`) для `Weighted Blend` против переобучения весов на малых фолдах; (3) выбрано `K=5` для кластеризации ЮФО по чёткому локтю `Silhouette` (`0.248 → 0.314`) и `DB` (`1.38 → 1.17`); (4) проведён визуальный аудит всех 7 PNG-графиков и устранены наложения легенд, подписей error-bar, подписей на абляции и наложений городов Крыма/Адыгеи на PCA; (5) в `create_stage3_notebooks.py` перенаправлены `JUPYTER_*_DIR` во временный каталог для чистой работы `nbconvert` в песочнице.
+- **Артефакты:** `src/run_ensemble_and_hypotheses.py`, `src/plot_stage3_figures.py`, `src/create_stage3_notebooks.py`, `notebooks/03_llm_benchmark_and_ensemble.ipynb`, `notebooks/04_shap_and_hypotheses.ipynb`, `outputs/metrics/{benchmark_summary,oof_meta_ensemble,ensemble_weights,llm_error_corr_kfold,llm_error_corr_group,h4_ensemble_tests,h1_ablation_study,shap_feature_importance,shap_group_importance,shap_values_oof,h2_legal_pdp,ufo_oof_residuals,ufo_clustering_metrics,ufo_clusters}.csv`, `outputs/figures/09_llm_benchmark_comparison.png` — `15_h3_ufo_city_clusters.png`, `docs/HYPOTHESES.md`, `docs/STATUS.md`, `ai/prompt-log.md`.

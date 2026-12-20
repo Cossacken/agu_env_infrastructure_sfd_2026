@@ -1,0 +1,5 @@
+﻿group,group_ru,n_features,sum_mean_abs_shap,share_pct,avg_per_feature
+city_scale_geo,Масштаб города и география,9,0.77141,61.71,0.08571
+economy,Экономика и TCO,11,0.22596,18.09,0.02054
+energy_climate,Энергетика и климат,9,0.149,11.91,0.01656
+legal,Правовые стимулы,8,0.10377,8.3,0.01297

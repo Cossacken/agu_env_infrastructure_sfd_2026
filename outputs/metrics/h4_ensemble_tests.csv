@@ -1,0 +1,13 @@
+﻿scheme,ensemble,vs_model,single_rmse,ensemble_rmse,rmse_gain,boot_ci95_lo,boot_ci95_hi,p_boot_better,p_wilcoxon_ae
+KFold(5),Ensemble_Weighted_Blend,Gemini,0.59337,0.59743,-0.00406,-0.0173,0.0096,0.7163,0.613
+GroupKFold(5),Ensemble_Weighted_Blend,Gemini,0.6678,0.66602,0.00177,-0.01055,0.01436,0.3914,0.9148
+KFold(5),Ensemble_Weighted_Blend,Claude,0.59739,0.59743,-4e-05,-0.01411,0.01333,0.4916,0.1193
+GroupKFold(5),Ensemble_Weighted_Blend,Claude,0.66098,0.66602,-0.00504,-0.01669,0.00637,0.8055,0.8825
+KFold(5),Ensemble_Weighted_Blend,DeepSeek,0.6089,0.59743,0.01146,-0.01097,0.03227,0.1525,0.9861
+GroupKFold(5),Ensemble_Weighted_Blend,DeepSeek,0.75949,0.66602,0.09346,0.05717,0.13553,0.0,0.3571
+KFold(5),Ensemble_Weighted_Blend,GPT,0.61993,0.59743,0.0225,0.00426,0.0406,0.0081,0.0
+GroupKFold(5),Ensemble_Weighted_Blend,GPT,0.68242,0.66602,0.0164,-0.00548,0.03753,0.0731,0.1126
+KFold(5),Ensemble_Weighted_Blend,GigaChat,0.64328,0.59743,0.04585,0.02009,0.07331,0.0002,0.0
+GroupKFold(5),Ensemble_Weighted_Blend,GigaChat,0.7052,0.66602,0.03917,0.00991,0.06913,0.0053,0.0013
+KFold(5),Ensemble_Weighted_Blend,Kimi,0.64793,0.59743,0.0505,0.0015,0.1134,0.0181,0.5629
+GroupKFold(5),Ensemble_Weighted_Blend,Kimi,0.68506,0.66602,0.01904,0.00345,0.03452,0.0086,0.3412

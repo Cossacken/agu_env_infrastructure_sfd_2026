@@ -1,0 +1,7 @@
+﻿model,wblend_kfold_mean,wblend_kfold_std,wblend_group_mean,wblend_group_std,ridge_kfold_coef_mean,ridge_group_coef_mean
+Gemini,0.3226,0.0269,0.2545,0.0542,0.6514,0.2378
+Claude,0.2206,0.0342,0.2467,0.033,0.2623,0.2343
+DeepSeek,0.2892,0.0674,0.0255,0.0477,0.254,0.0182
+GPT,0.0697,0.029,0.2005,0.0668,-0.1822,0.204
+GigaChat,0.0453,0.0251,0.0809,0.0427,0.1625,0.1518
+Kimi,0.0526,0.0976,0.1918,0.0339,-0.0707,0.1839
