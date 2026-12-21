@@ -579,7 +579,7 @@
         const val = r[r2Key];
         const cls = i === 0 ? "bar-fill--crimson" : i === rows.length - 1 ? "bar-fill--teal" : "bar-fill--blue";
         return `
-          <div class="bar-row" style="grid-template-columns: 185px 1fr 115px;">
+          <div class="bar-row bar-row--ablation">
             <span class="bar-row__label" title="${r.feature_set}">${shortLabels[r.feature_set] || r.feature_set}</span>
             <div class="bar-track" style="height:19px;">
               <div class="bar-fill ${cls}" style="width:${Math.max(8, val * 100).toFixed(1)}%"></div>
@@ -1003,6 +1003,10 @@
         const lon = parseFloat(tr.dataset.lon);
         const key = tr.dataset.cityKey;
         if (ufoMap && !Number.isNaN(lat) && !Number.isNaN(lon)) {
+          if (window.innerWidth <= 1024) {
+            const mp = document.getElementById("h3MapPane");
+            mp?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
           ufoMap.flyTo([lat, lon], 10, { duration: 0.7 });
           const mk = cityMarkerIndex.get(key);
           if (mk) {

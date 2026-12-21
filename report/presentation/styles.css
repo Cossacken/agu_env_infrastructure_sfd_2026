@@ -89,6 +89,7 @@ html, body {
   position: relative;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
 }
 
@@ -1032,6 +1033,10 @@ html, body {
   font-size: 12.4px;
 }
 
+.bar-row--ablation {
+  grid-template-columns: 185px 1fr 115px;
+}
+
 .bar-row__label {
   font-weight: 600;
   color: var(--ink-secondary);
@@ -1879,34 +1884,415 @@ html, body {
   gap: 12px;
 }
 
-/* ---------- Адаптивность ---------- */
+/* ---------- Адаптивность (планшеты и смартфоны) ---------- */
 @media (max-width: 1024px) {
-  .grid-2, .grid-2-wide-left, .grid-2-wide-right, .final-grid, .vs-grid, .split-top-row, .split-top-row--tco {
+  .slide {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .slide-inner,
+  .slide--dark .slide-inner {
+    height: auto;
+    max-height: none;
+    flex: 0 0 auto;
+    padding: 16px 18px 84px;
+    gap: 13px;
+  }
+
+  .slide--hero .hero-main,
+  .slide--hero .hero-kpis {
+    margin: 6px 0;
+  }
+
+  .grid-2,
+  .grid-2-wide-left,
+  .grid-2-wide-right,
+  .final-grid,
+  .vs-grid,
+  .split-top-row,
+  .split-top-row--tco {
     grid-template-columns: 1fr;
+    flex: 0 0 auto;
   }
-  .hero-kpis, .grid-4 {
-    grid-template-columns: repeat(2, 1fr);
+
+  .hero-kpis,
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .slide-inner {
-    padding: 14px 18px 72px;
+
+  .fig-card,
+  .fig-card--panoramic {
+    flex: 0 0 auto;
+    min-height: 0;
   }
-  .dock-brand span {
+
+  .fig-card__img-wrap,
+  .fig-card--panoramic .fig-card__img-wrap {
+    min-height: 150px;
+    max-height: 360px;
+  }
+
+  .data-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #ufoTable {
+    min-width: 460px;
+  }
+
+  .slide .card .data-table-wrap {
+    max-height: 320px;
+  }
+
+  .map-card {
+    flex: 0 0 auto;
+    height: 410px;
+    min-height: 380px;
+  }
+
+  .leaflet-host {
+    min-height: 330px;
+  }
+
+  .dock-brand > span {
     display: none;
   }
 }
 
 @media (max-width: 680px) {
-  .hyp-grid, .source-grid, .toc-grid, .city-spotlight, .tco-controls {
-    grid-template-columns: 1fr;
+  html, body {
+    font-size: 14px;
   }
+
+  .slide-inner,
+  .slide--dark .slide-inner {
+    padding: 12px 13px calc(76px + env(safe-area-inset-bottom, 0px));
+    gap: 11px;
+  }
+
+  /* Шапки слайдов: логотип АГУ строго в верхней строке кикера, h2 на всю ширину ниже */
+  .slide-header {
+    position: relative;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    padding-bottom: 8px;
+  }
+
+  .slide-header__left {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .slide-header__brand {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin-top: 0;
+  }
+
+  .slide-header__brand img {
+    height: 21px;
+  }
+
+  .slide-title {
+    font-size: 19px;
+    line-height: 1.22;
+    width: 100%;
+  }
+
+  .slide-kicker {
+    font-size: 10.5px;
+    padding-right: 104px;
+    min-height: 22px;
+    flex-wrap: wrap;
+  }
+
+  /* Слайд 1 и 12 (тёмные hero/closing) */
+  .hero-topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .brand-lockup {
+    justify-content: center;
+    padding: 8px 12px;
+    gap: 12px;
+  }
+
+  .brand-lockup__agu {
+    height: 30px;
+  }
+
+  .brand-lockup__goyda {
+    height: 34px;
+  }
+
+  .brand-lockup__x {
+    font-size: 16px;
+  }
+
+  .hero-dept {
+    text-align: left;
+    font-size: 12px;
+  }
+
+  .hero-tag {
+    font-size: 10.5px;
+    padding: 4px 11px;
+  }
+
+  .hero-title {
+    font-size: clamp(23px, 6.6vw, 31px);
+    line-height: 1.16;
+  }
+
+  .slide--hero .hero-title span {
+    white-space: normal;
+  }
+
+  .hero-subtitle {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .hero-meta-bar {
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 13px;
+    font-size: 13px;
+  }
+
   .hero-kpis {
     grid-template-columns: 1fr;
+    gap: 9px;
   }
-  .bar-row {
-    grid-template-columns: 112px 1fr 64px;
+
+  .hero-kpi {
+    padding: 12px 14px;
   }
+
+  .hero-kpi__val {
+    font-size: 23px;
+  }
+
+  /* Карточки и сетки */
+  .card {
+    padding: 12px 13px;
+    gap: 9px;
+  }
+
+  .card-title {
+    font-size: 14px;
+    flex-wrap: wrap;
+  }
+
+  .hyp-grid,
+  .source-grid,
+  .toc-grid,
+  .city-spotlight,
+  .tco-controls,
+  .shap-legend {
+    grid-template-columns: 1fr;
+  }
+
+  .hyp-card__head,
+  .summary-hyp__top,
+  .cluster-item__top {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pipeline-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 10px 13px;
+    font-size: 12.2px;
+  }
+
+  /* Удобные 2-строчные горизонтальные полосы для мобильных (Слайды 4, 5, 6) */
+  .bar-row,
+  .bar-row--ablation {
+    grid-template-columns: 1fr auto;
+    row-gap: 4px;
+    column-gap: 8px;
+  }
+
+  .bar-row__label {
+    white-space: normal;
+    line-height: 1.25;
+  }
+
+  .bar-row .bar-track,
+  .bar-row--ablation .bar-track {
+    grid-column: 1 / -1;
+    height: 14px !important;
+  }
+
+  .bench-row {
+    grid-template-columns: 1fr auto auto;
+    row-gap: 5px;
+    column-gap: 8px;
+    padding: 8px 10px;
+  }
+
+  .bench-row .bar-track {
+    grid-column: 1 / -1;
+    height: 12px !important;
+  }
+
+  .bench-name {
+    font-size: 13px;
+  }
+
+  .tco-summary-strip {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .tco-summary-strip .mini-stat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 11px;
+  }
+
+  .tco-summary-strip .mini-stat__val {
+    margin-top: 0;
+    font-size: 16px;
+  }
+
+  .seg-group {
+    width: 100%;
+  }
+
+  .seg-btn {
+    flex: 1 1 auto;
+    text-align: center;
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+
+  .shap-seg {
+    font-size: 10px;
+  }
+
+  /* Слайд 8: фильтры и карта на телефоне */
+  .filter-bar {
+    gap: 6px;
+  }
+
+  .filter-select {
+    flex: 1 1 46%;
+    min-width: 0;
+    font-size: 12px;
+  }
+
+  .filter-input {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .map-card {
+    height: 400px;
+    min-height: 380px;
+  }
+
+  .leaflet-host {
+    min-height: 340px;
+  }
+
+  .map-card.is-expanded {
+    inset: 10px 10px calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .map-legend-bar {
+    font-size: 10.5px;
+    padding: 5px 8px;
+    justify-content: flex-start;
+  }
+
+  /* Нижняя навигационная панель на телефоне */
+  .nav-dock {
+    height: calc(54px + env(safe-area-inset-bottom, 0px));
+    padding: 0 10px env(safe-area-inset-bottom, 0px);
+    gap: 6px;
+  }
+
+  .dock-controls {
+    gap: 5px;
+  }
+
+  .dock-btn {
+    padding: 6px 9px;
+    min-height: 34px;
+    min-width: 34px;
+    justify-content: center;
+  }
+
   .dock-btn .btn-text {
     display: none;
+  }
+
+  #fullscreenBtn,
+  #printBtn {
+    display: none;
+  }
+
+  .dock-counter {
+    min-width: 48px;
+    font-size: 12px;
+  }
+
+  .mascot-btn {
+    padding: 3px 8px 3px 4px;
+    font-size: 11px;
+  }
+
+  /* Модальные окна на телефоне */
+  .modal-backdrop {
+    padding: 10px;
+  }
+
+  .modal-box {
+    max-height: 90dvh;
+    border-radius: var(--radius-md);
+  }
+
+  .modal-box--game {
+    width: 100%;
+    max-width: 100%;
+    height: 90dvh;
+  }
+
+  .game-controls-hint {
+    display: none;
+  }
+
+  .modal-head {
+    padding: 10px 12px;
+    font-size: 14px;
+    gap: 8px;
+  }
+
+  .lightbox-foot {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  .mascot-btn span {
+    display: none;
+  }
+
+  .mascot-btn {
+    padding: 3px;
   }
 }
 
