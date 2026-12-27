@@ -33,14 +33,14 @@
   const closeGameBtn = document.getElementById("closeGameBtn");
 
   const fmtRu = (val, digits = 2) => {
-    if (val === null || val === undefined || Number.isNaN(val)) return "—";
+    if (val === null || val === undefined || Number.isNaN(val)) return "-";
     const factor = Math.pow(10, digits);
     const rounded = Math.round((Number(val) + Number.EPSILON) * factor) / factor;
     return rounded.toFixed(digits).replace(".", ",");
   };
 
   const fmtInt = (val) => {
-    if (val === null || val === undefined) return "—";
+    if (val === null || val === undefined) return "-";
     return Number(val).toLocaleString("ru-RU");
   };
 
@@ -341,7 +341,7 @@
       } else {
         activeRate = t1;
         activeLabel = `ЭМ (базовый, ${fmtRu(t1)} ₽)`;
-        fallbackNote = "В данном субъекте официальный 2-й диапазон не опубликован в открытом срезе — использован базовый тариф. ";
+        fallbackNote = "В данном субъекте официальный 2-й диапазон не опубликован в открытом срезе - использован базовый тариф. ";
       }
     } else if (tcoTier === "t3") {
       if (t3) {
@@ -354,7 +354,7 @@
       } else {
         activeRate = t1;
         activeLabel = `ЭМ (базовый, ${fmtRu(t1)} ₽)`;
-        fallbackNote = "В данном субъекте дифференцированный 3-й диапазон не выделен — использован базовый тариф. ";
+        fallbackNote = "В данном субъекте дифференцированный 3-й диапазон не выделен - использован базовый тариф. ";
       }
     } else if (tcoTier === "pub") {
       activeRate = pubRate;
@@ -407,7 +407,7 @@
     `;
 
     document.getElementById("tcoNote").innerHTML =
-      `<strong>${prof.region_name}:</strong> ${fallbackNote}${prof.tariff_note}. <span style="color:#475569;">Налог 2026: ${prof.tax_exemption_2026}.</span>`;
+      `<strong>${prof.region_name}</strong> - ${fallbackNote}${prof.tariff_note}. <span style="color:#475569;">Налог 2026 - ${prof.tax_exemption_2026}.</span>`;
   }
 
   // -------------------- 4. Слайд 5: Интерактивный бенчмарк 6 ИИ --------------------
@@ -511,11 +511,11 @@
     const schemeLabel = benchScheme === "kfold" ? "KFold(5)" : "GroupKFold(5)";
 
     if (benchMetric === "mae" || benchMetric === "medae") {
-      insightEl.innerHTML = `<strong>Победа ансамбля (${schemeLabel}, ${metricLabel}):</strong> <strong>RidgeCV Stacking</strong> (${fmtRu(leader[key], 4)}) превзошёл <strong>все 6 одиночных нейросетей</strong> на обоих протоколах валидации!`;
+      insightEl.innerHTML = `<strong>Победа ансамбля (${schemeLabel}, ${metricLabel})</strong> - <strong>RidgeCV Stacking</strong> (${fmtRu(leader[key], 4)}) превзошёл <strong>все 6 самостоятельных моделей</strong> на обоих протоколах валидации!`;
     } else if (benchScheme === "kfold") {
-      insightEl.innerHTML = `<strong>Паритет по ${metricLabel} на KFold(5):</strong> лидирует <strong>Gemini</strong> (${fmtRu(leader[key], 4)}), но <strong>RidgeCV Stacking</strong> (${fmtRu(rows.find((x) => x.model_name === "Ensemble_RidgeCV_Stacking")[key], 4)}) статистически неотличим (<span class="mono">p_boot = 0,72</span>) при меньшем разбросе по фолдам.`;
+      insightEl.innerHTML = `<strong>Паритет по ${metricLabel} на KFold(5)</strong> - лидирует <strong>Gemini</strong> (${fmtRu(leader[key], 4)}), но <strong>RidgeCV Stacking</strong> (${fmtRu(rows.find((x) => x.model_name === "Ensemble_RidgeCV_Stacking")[key], 4)}) статистически неотличим (<span class="mono">p_boot = 0,72</span>) при меньшем разбросе по фолдам.`;
     } else {
-      insightEl.innerHTML = `<strong>Пространственный тест GroupKFold(5):</strong> отказ от сырых координат вывел <strong>Claude</strong> в лидеры (${fmtRu(leader[key], 4)}), тогда как <strong>DeepSeek</strong> просел до <span class="mono">RMSE = 0,7595</span>; мета-ансамбли удерживают стабильные <span class="mono">0,665–0,670</span>.`;
+      insightEl.innerHTML = `<strong>Пространственный тест GroupKFold(5)</strong> - отказ от сырых координат вывел <strong>Claude</strong> в лидеры (${fmtRu(leader[key], 4)}), тогда как <strong>DeepSeek</strong> просел до <span class="mono">RMSE = 0,7595</span>; мета-ансамбли удерживают стабильные <span class="mono">0,665-0,670</span>.`;
     }
 
     // Обновляем блок весов Weighted Blend
@@ -564,12 +564,13 @@
     const rows = (DATA.ablation || []).filter((r) => r.algorithm === "CatBoostRegressor");
     const r2Key = `${ablScheme}_r2`;
     const rmseKey = `${ablScheme}_rmse`;
-    const shortLabels = {
-      "Набор A: Только энергетика и климат": "A: Энергетика + климат (9)",
-      "Набор B: Энергетика/климат + масштаб города": "B: + Масштаб города (18)",
-      "Набор B + Экономика": "B + Экономика (29)",
-      "Набор B + Право": "B + Право (26)",
-      "Набор C: Полный (+ Экономика и Право)": "C: Полный набор (37)",
+    const formatAblLabel = (raw) => {
+      if (raw.includes("Набор A")) return "A - Энергетика + климат (9)";
+      if (raw.includes("Набор B + Экономика")) return "B + Экономика (29)";
+      if (raw.includes("Набор B + Право")) return "B + Право (26)";
+      if (raw.includes("Набор C")) return "C - Полный набор (37)";
+      if (raw.includes("Набор B")) return "B - + Масштаб города (18)";
+      return raw;
     };
 
     const el = document.getElementById("ablationBars");
@@ -580,7 +581,7 @@
         const cls = i === 0 ? "bar-fill--crimson" : i === rows.length - 1 ? "bar-fill--teal" : "bar-fill--blue";
         return `
           <div class="bar-row bar-row--ablation">
-            <span class="bar-row__label" title="${r.feature_set}">${shortLabels[r.feature_set] || r.feature_set}</span>
+            <span class="bar-row__label" title="${r.feature_set}">${formatAblLabel(r.feature_set)}</span>
             <div class="bar-track" style="height:19px;">
               <div class="bar-fill ${cls}" style="width:${Math.max(8, val * 100).toFixed(1)}%"></div>
             </div>
@@ -610,7 +611,7 @@
     stackEl.innerHTML = ordered
       .map(
         (g) =>
-          `<div class="shap-seg" style="width:${g.share_pct}%; background:${colors[g.group]};" title="${g.group_ru}: ${fmtRu(g.share_pct, 2)}%">${fmtRu(g.share_pct, 1)}%</div>`
+          `<div class="shap-seg" style="width:${g.share_pct}%; background:${colors[g.group]};" title="${g.group_ru} - ${fmtRu(g.share_pct, 2)}%">${fmtRu(g.share_pct, 1)}%</div>`
       )
       .join("");
 
@@ -724,7 +725,7 @@
           opacity: 0.85,
           dashArray: "8 5",
         })
-          .bindPopup("<strong>Федеральная трасса М-4 «Дон»</strong><br/>Ключевой транзитный коридор ЮФО (Москва — Ростов — Краснодар — Адыгейск — Новороссийск).")
+          .bindPopup("<strong>Федеральная трасса М-4 «Дон»</strong><br/>Ключевой транзитный коридор ЮФО (Москва - Ростов - Краснодар - Адыгейск - Новороссийск).")
           .addTo(ufoM4Layer);
       }
 
@@ -747,13 +748,13 @@
         const popupHtml = `
           <div>
             <strong>${st.dc ? "⚡ " : "🔌 "}${title}</strong><br/>
-            <span style="color:#475569;">${st.region} • рядом: ${st.city} (${fmtRu(st.dist_city_km, 1)} км)</span><br/>
-            <b>Тип:</b> ${st.dc ? '<span style="color:#0d9488;font-weight:700;">Быстрая DC</span>' : "AC / стандартная"}
+            <span style="color:#475569;">${st.region} • рядом ${st.city} (${fmtRu(st.dist_city_km, 1)} км)</span><br/>
+            <b>Тип</b> - ${st.dc ? '<span style="color:#0d9488;font-weight:700;">Быстрая DC</span>' : "AC / стандартная"}
             ${st.power_kw ? ` • <b>${fmtRu(st.power_kw, 0)} кВт</b>` : ""}
-            ${st.capacity ? ` • портов: <b>${st.capacity}</b>` : ""}<br/>
-            ${connectors.length ? `<b>Коннекторы:</b> ${connectors.join(", ")}<br/>` : ""}
-            ${st.operator ? `<b>Оператор:</b> ${st.operator}<br/>` : ""}
-            <span style="font-size:11px;color:#64748b;">До трассы М-4 «Дон»: ${fmtRu(st.dist_m4_km, 1)} км</span>
+            ${st.capacity ? ` • портов <b>${st.capacity}</b>` : ""}<br/>
+            ${connectors.length ? `<b>Коннекторы</b> - ${connectors.join(", ")}<br/>` : ""}
+            ${st.operator ? `<b>Оператор</b> - ${st.operator}<br/>` : ""}
+            <span style="font-size:11px;color:#64748b;">До трассы М-4 «Дон» - ${fmtRu(st.dist_m4_km, 1)} км</span>
           </div>
         `;
 
@@ -830,10 +831,10 @@
         <div>
           <strong>${c.city}${c.capital ? " ★" : ""}</strong><br/>
           <span style="color:#475569;">${c.region}</span><br/>
-          <b>Население:</b> ${fmtInt(c.pop)} чел.<br/>
-          <b>ЭЗС (OSM 15 км):</b> <b>${c.ezs}</b> шт. vs прогноз (${cvLabel}): <b>${fmtRu(c[predKey], 2)}</b><br/>
-          <b>z-остаток:</b> <span style="font-weight:700;color:${fill};">${zTxt}</span><br/>
-          <span style="font-size:11px;color:#64748b;">Кластер: ${c.cluster_name}</span>
+          <b>Население</b> - ${fmtInt(c.pop)} чел.<br/>
+          <b>ЭЗС (OSM 15 км)</b> - <b>${c.ezs}</b> шт. vs прогноз (${cvLabel}) <b>${fmtRu(c[predKey], 2)}</b><br/>
+          <b>z-остаток</b> - <span style="font-weight:700;color:${fill};">${zTxt}</span><br/>
+          <span style="font-size:11px;color:#64748b;">Кластер - ${c.cluster_name}</span>
         </div>
       `);
       marker.bindTooltip(`${c.city} (${zTxt})`, { direction: "top", offset: [0, -radius] });
@@ -1016,7 +1017,7 @@
       });
     });
 
-    note.textContent = `Показано городов: ${list.length} из 96 (клик по городу → фокус на карте; ★ — столица, оранжевым — Адыгея).`;
+    note.textContent = `Показано городов - ${list.length} из 96 (клик по городу → фокус на карте; ★ - столица, оранжевым - Адыгея).`;
 
     if (ufoMap) {
       renderUfoMapCities(list, shouldFitMap && (reg !== "all" || stat !== "all"));
@@ -1026,13 +1027,13 @@
     }
   }
 
-  // -------------------- 8. Слайд 9: Кластеры K=5 --------------------
+  // -------------------- 8. Слайд 9: Кластеры K=5 (сетка 2×3: 5 карточек + 6-я карточка стратегии) --------------------
   const clusterStrategies = {
-    3: "<strong>Кластер 3 — Крупные хабы и лидеры (профицит):</strong> переход от наращивания числа медленных AC к установке сверхбыстрых DC-хабов (≥ 150 кВт), балансировка пиковых летних нагрузок на курортах (Сочи, Анапа) и развитие умной зарядки в МКД.",
-    0: "<strong>Кластер 0 — Коридор М-4 и крупные дефицитники:</strong> приоритет №1 для субсидий 3835-р! Размещение быстрых DC-станций в Ростове-на-Дону, Астрахани, Шахтах, Армавире и узле Адыгейска обеспечит наивысшую окупаемость трафика.",
-    2: "<strong>Кластер 2 — Кубанский кластер (макс. льготы, высокий тариф):</strong> высокий тариф 8,31 ₽/кВт·ч и урезанный лимит налога ≤ 150 л.с. тормозят спрос в средних городах; ключевая мера — реформа порога налога и ночные тарифы.",
-    4: "<strong>Кластер 4 — Крымско-приморский пояс:</strong> рекордная выгода ЭМ при АИ-95 121–129 ₽/л; главное узкое место — лимит 1-го диапазона (150 кВт·ч/мес), требующий специального «зарядного» лимита для домохозяйств и курортных отелей.",
-    1: "<strong>Кластер 1 — Малые и периферийные города вне М-4:</strong> точечное опорное покрытие (1–2 быстрые DC-станции в адм. центрах — Майкоп, Элиста) и гибридные СЭС+СНЭ станции в туристических и степных точках.",
+    3: "<strong>Кластер 3 - Крупные хабы и лидеры (профицит)</strong> - переход от наращивания числа медленных AC к установке сверхбыстрых DC-хабов (≥ 150 кВт), балансировка пиковых летних нагрузок на курортах (Сочи, Анапа) и развитие умной зарядки в МКД.",
+    0: "<strong>Кластер 0 - Коридор М-4 и крупные дефицитники</strong> - приоритет №1 для субсидий 3835-р! Размещение быстрых DC-станций в Ростове-на-Дону, Астрахани, Шахтах, Армавире и узле Адыгейска обеспечит наивысшую окупаемость трафика.",
+    2: "<strong>Кластер 2 - Кубанский кластер (макс. льготы, высокий тариф)</strong> - высокий тариф 8,31 ₽/кВт·ч и урезанный лимит налога ≤ 150 л.с. тормозят спрос в средних городах; ключевая мера - реформа порога налога и ночные тарифы.",
+    4: "<strong>Кластер 4 - Крымско-приморский пояс</strong> - рекордная выгода ЭМ при АИ-95 121-129 ₽/л; главное узкое место - лимит 1-го диапазона (150 кВт·ч/мес), требующий специального «зарядного» лимита для домохозяйств и курортных отелей.",
+    1: "<strong>Кластер 1 - Малые и периферийные города вне М-4</strong> - точечное опорное покрытие (1-2 быстрые DC-станции в адм. центрах - Майкоп, Элиста) и гибридные СЭС+СНЭ станции в туристических и степных точках.",
   };
 
   const clusterColors = {
@@ -1045,40 +1046,48 @@
 
   function initClusters() {
     const listEl = document.getElementById("clusterList");
-    const boxEl = document.getElementById("clusterStrategyBox");
     if (!listEl) return;
 
-    const clusters = DATA.clusters || [];
-    listEl.innerHTML = clusters
+    // Расположение как на макете 2×3: [3, 1], [2, 4], [0, Описание]
+    const raw = DATA.clusters || [];
+    const order = [3, 1, 2, 4, 0];
+    const clusters = order
+      .map((cid) => raw.find((c) => c.cluster_id === cid))
+      .filter(Boolean);
+
+    const cardsHtml = clusters
       .map(
         (cl, idx) => `
           <div class="cluster-item ${idx === 0 ? "is-selected" : ""}" data-cid="${cl.cluster_id}" style="border-left-color:${clusterColors[cl.cluster_id] || "#165184"};">
             <div class="cluster-item__top">
-              <span>Кл. ${cl.cluster_id}: ${cl.cluster_name}</span>
+              <span>Кл. ${cl.cluster_id} - ${cl.cluster_name}</span>
               <span class="pill pill--blue">n = ${cl.n_cities}</span>
             </div>
             <div class="cluster-item__meta">
-              <span>Ср. население: <strong class="mono">${fmtRu(cl.mean_pop_k, 0)} тыс.</strong></span>
-              <span>Ср. ЭЗС: <strong class="mono">${fmtRu(cl.mean_ezs, 2)}</strong></span>
-              <span>Ср. остаток: <strong class="mono">${cl.mean_residual > 0 ? "+" : ""}${fmtRu(cl.mean_residual, 2)}</strong></span>
-              <span>Тариф: <strong class="mono">${fmtRu(cl.mean_tariff, 2)} ₽</strong></span>
+              <span>Ср. население <strong class="mono">${fmtRu(cl.mean_pop_k, 0)} тыс.</strong></span>
+              <span>Ср. ЭЗС <strong class="mono">${fmtRu(cl.mean_ezs, 2)}</strong></span>
+              <span>Ср. остаток <strong class="mono">${cl.mean_residual > 0 ? "+" : ""}${fmtRu(cl.mean_residual, 2)}</strong></span>
+              <span>Тариф <strong class="mono">${fmtRu(cl.mean_tariff, 2)} ₽</strong></span>
             </div>
-            <div class="cluster-item__cities">Примеры: ${cl.sample_cities.join(", ")}</div>
+            <div class="cluster-item__cities">Примеры - ${cl.sample_cities.join(", ")}</div>
           </div>
         `
       )
       .join("");
 
-    if (clusters.length) {
-      boxEl.innerHTML = clusterStrategies[clusters[0].cluster_id] || "";
-    }
+    const initialStrategy = clusters.length ? (clusterStrategies[clusters[0].cluster_id] || "") : "";
+    listEl.innerHTML = cardsHtml + `<div class="cluster-strategy-slot" id="clusterStrategyBox"><div>${initialStrategy}</div></div>`;
 
+    const boxEl = document.getElementById("clusterStrategyBox");
     listEl.querySelectorAll(".cluster-item").forEach((el) => {
       el.addEventListener("click", () => {
         const cid = Number(el.dataset.cid);
         listEl.querySelectorAll(".cluster-item").forEach((x) => x.classList.remove("is-selected"));
         el.classList.add("is-selected");
-        boxEl.innerHTML = clusterStrategies[cid] || "";
+        if (boxEl) {
+          boxEl.style.borderLeftColor = clusterColors[cid] || "#165184";
+          boxEl.innerHTML = `<div>${clusterStrategies[cid] || ""}</div>`;
+        }
       });
     });
   }
@@ -1106,8 +1115,6 @@
   }
 
   function initExtras() {
-    bindFigTabs("h2FigTabs", "h2FigCard", "h2FigImg", "h2FigCap");
-
     const pdfLink = document.getElementById("pdfReportLink");
     if (pdfLink && (location.protocol === "file:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
       pdfLink.href = "../report.pdf";

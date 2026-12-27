@@ -61,7 +61,7 @@ html, body {
   background: var(--agu-dark);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: clamp(14px, 0.96vw, 17px);
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
 }
@@ -227,7 +227,7 @@ html, body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 11.5px;
+  font-size: clamp(11px, 0.8vw, 13.5px);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -240,12 +240,12 @@ html, body {
   padding: 2px 7px;
   border-radius: 4px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: clamp(11px, 0.78vw, 13px);
 }
 
 .slide-title {
   font-family: var(--font-display);
-  font-size: clamp(20px, 2.05vw, 27px);
+  font-size: clamp(20px, 2.15vw, 30px);
   font-weight: 800;
   color: var(--agu-navy);
   line-height: 1.18;
@@ -483,7 +483,7 @@ html, body {
 
 .card-title {
   font-family: var(--font-display);
-  font-size: 15px;
+  font-size: clamp(14px, 1.05vw, 18px);
   font-weight: 700;
   color: var(--agu-navy);
   display: flex;
@@ -530,7 +530,7 @@ html, body {
   border-left: 4px solid var(--agu-blue);
   border-radius: var(--radius-sm);
   padding: 11px 16px;
-  font-size: 14px;
+  font-size: clamp(13.2px, 0.96vw, 16px);
   color: var(--ink-secondary);
   box-shadow: var(--shadow-sm);
 }
@@ -750,16 +750,52 @@ html, body {
   white-space: nowrap;
 }
 
-/* ---------- Слайд 2: Гипотезы (адаптивный читаемый шрифт без пустот) ---------- */
+/* ---------- Слайд 2: Главная гипотеза и 3 этапа (крупный адаптивный шрифт) ---------- */
 .slide--hyp .callout {
-  font-size: clamp(14px, 1.1vw, 17.5px);
-  padding: clamp(11px, 1.1vw, 16px) clamp(15px, 1.4vw, 22px);
+  font-size: clamp(14.5px, 1.18vw, 19.5px);
+  padding: clamp(12px, 1.15vw, 18px) clamp(16px, 1.5vw, 24px);
   line-height: 1.48;
 }
 
-.hyp-grid {
+.main-hyp-card {
+  background: linear-gradient(135deg, #f0f6fc 0%, #ffffff 65%, #fef2f2 100%);
+  border: 2px solid var(--agu-blue);
+  border-left: 7px solid var(--agu-blue);
+  border-radius: var(--radius-md);
+  padding: clamp(15px, 1.5vw, 24px) clamp(18px, 1.8vw, 28px);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(7px, 0.75vw, 12px);
+  flex-shrink: 0;
+}
+
+.main-hyp-badge {
+  font-family: var(--font-display);
+  font-size: clamp(13px, 1vw, 16px);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--agu-crimson);
+}
+
+.main-hyp-title {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 1.65vw, 26px);
+  font-weight: 800;
+  color: var(--agu-navy);
+  line-height: 1.24;
+}
+
+.main-hyp-desc {
+  font-size: clamp(14.5px, 1.18vw, 19.5px);
+  color: var(--ink-secondary);
+  line-height: 1.46;
+}
+
+.stages-grid-3 {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(12px, 1.25vw, 18px);
   flex: 1;
   min-height: 0;
@@ -768,14 +804,14 @@ html, body {
 .hyp-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-top: 4px solid var(--agu-blue);
+  border-top: 5px solid var(--agu-blue);
   border-radius: var(--radius-md);
-  padding: clamp(14px, 1.45vw, 22px) clamp(16px, 1.6vw, 24px);
+  padding: clamp(14px, 1.45vw, 24px) clamp(16px, 1.55vw, 24px);
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: clamp(8px, 0.9vw, 14px);
+  justify-content: flex-start;
+  gap: clamp(9px, 0.95vw, 15px);
 }
 
 .hyp-card--crimson { border-top-color: var(--agu-crimson); }
@@ -786,43 +822,230 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .hyp-id {
   font-family: var(--font-display);
-  font-size: clamp(15.5px, 1.32vw, 20.5px);
+  font-size: clamp(16.5px, 1.4vw, 22px);
   font-weight: 800;
   color: var(--agu-navy);
 }
 
+.stage-subtitle {
+  font-family: var(--font-display);
+  font-size: clamp(14.5px, 1.15vw, 18.5px);
+  font-weight: 700;
+  color: var(--agu-blue);
+  line-height: 1.28;
+}
+
 .hyp-card .pill {
-  font-size: clamp(11.5px, 0.85vw, 13.5px);
-  padding: 3px 11px;
+  font-size: clamp(11px, 0.85vw, 13.5px);
+  padding: 3px 10px;
 }
 
 .hyp-card p {
-  font-size: clamp(13.8px, 1.08vw, 17.5px);
+  font-size: clamp(14px, 1.1vw, 18px);
   color: var(--ink-secondary);
-  line-height: 1.48;
-  margin: auto 0;
+  line-height: 1.5;
 }
 
-.hyp-method {
-  padding-top: clamp(8px, 0.85vw, 12px);
-  border-top: 1px dashed var(--border);
-  font-size: clamp(12.2px, 0.94vw, 15px);
+/* ---------- Слайд 7: 2 карточки + таблица сверху, 2 графика снизу ---------- */
+.stage1-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  flex: 1;
+  min-height: 0;
+}
+
+.stage1-top-row {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 12px;
+  flex-shrink: 0;
+  align-items: stretch;
+}
+
+.stage1-mini-card {
+  padding: 10px 13px;
+  gap: 5px;
+}
+
+.stage1-mini-card .mini-stat__val {
+  font-size: clamp(15px, 1.15vw, 18px);
+}
+
+.stage1-mini-card p {
+  font-size: clamp(11.8px, 0.86vw, 13.8px);
+  line-height: 1.38;
+}
+
+.stage1-table-card {
+  padding: 10px 13px;
+  gap: 6px;
+}
+
+.stage1-table-card .data-table {
+  font-size: clamp(11.5px, 0.84vw, 13.2px);
+}
+
+.stage1-charts-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+.stage1-charts-row .fig-card {
+  min-height: 170px;
+}
+
+/* ---------- Слайд 9: сетка 2×3 кластеров сверху + большой график снизу ---------- */
+.clusters-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-height: 0;
+}
+
+.clusters-top-card {
+  padding: 10px 14px;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.clusters-grid-2x3 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.clusters-grid-2x3 .cluster-item {
+  padding: 8px 11px;
+}
+
+.clusters-grid-2x3 .cluster-item__top {
+  font-size: clamp(12.5px, 0.92vw, 14.5px);
+}
+
+.clusters-grid-2x3 .cluster-item__meta {
+  font-size: clamp(11px, 0.8vw, 12.6px);
+  gap: 8px;
+  margin-top: 3px;
+}
+
+.clusters-grid-2x3 .cluster-item__cities {
+  font-size: clamp(11.2px, 0.82vw, 12.8px);
+  margin-top: 3px;
+}
+
+.cluster-strategy-slot {
+  background: var(--surface-alt);
+  border: 1px solid #bfd6ec;
+  border-left: 5px solid var(--agu-blue);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-size: clamp(11.8px, 0.86vw, 13.8px);
+  color: var(--ink-secondary);
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+}
+
+.cluster-strategy-slot strong {
+  color: var(--agu-navy);
+}
+
+.clusters-chart-card {
+  flex: 1;
+  min-height: 170px;
+}
+
+/* ---------- Слайд 10: усиленный адаптивный шрифт (Кейс Адыгея vs Кубань) ---------- */
+.slide--adygea .callout {
+  font-size: clamp(14px, 1.08vw, 17.5px);
+  padding: clamp(10px, 0.95vw, 14px) clamp(14px, 1.3vw, 20px);
+  line-height: 1.46;
+}
+
+.slide--adygea .spot-box {
+  padding: clamp(10px, 1vw, 15px) clamp(12px, 1.1vw, 16px);
+}
+
+.slide--adygea .spot-box__name {
+  font-size: clamp(14.5px, 1.12vw, 18.5px);
+}
+
+.slide--adygea .spot-box__val {
+  font-size: clamp(19px, 1.55vw, 26px);
+}
+
+.slide--adygea .spot-box__tag {
+  font-size: clamp(11.5px, 0.85vw, 13.5px);
   color: var(--muted);
+  font-weight: 600;
+}
+
+.slide--adygea .spot-box p {
+  font-size: clamp(12.8px, 0.96vw, 15.8px);
+  color: var(--ink-secondary);
   line-height: 1.42;
 }
 
-.hyp-method strong {
+.adygea-vs-boxes {
+  flex: 1;
+}
+
+.adygea-box {
+  padding: clamp(10px, 1vw, 14px) clamp(12px, 1.15vw, 16px);
+  border-radius: 9px;
+  font-size: clamp(13px, 0.98vw, 16px);
+  line-height: 1.46;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.adygea-box--ra {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+
+.adygea-box--kk {
+  background: #f0f7ff;
+  border: 1px solid #bfd6ec;
+}
+
+.adygea-box__head {
+  font-family: var(--font-display);
+  font-size: clamp(13.5px, 1.02vw, 16.5px);
+}
+
+.adygea-box--ra .adygea-box__head {
+  color: var(--agu-crimson);
+}
+
+.adygea-box--kk .adygea-box__head {
   color: var(--agu-blue);
 }
 
-.slide--hyp .pipeline-strip {
-  font-size: clamp(12.5px, 0.96vw, 15px);
-  padding: clamp(10px, 1vw, 14px) clamp(16px, 1.4vw, 22px);
+.adygea-box ul {
+  padding-left: 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--ink-secondary);
+}
+
+.adygea-conclusion p {
+  font-size: clamp(13px, 0.98vw, 16px);
+  color: var(--ink-secondary);
+  line-height: 1.46;
 }
 
 /* ---------- Компоновка Слайдов 3 и 4: верхняя 2-колоночная строка + широкий график снизу ---------- */
@@ -1457,16 +1680,16 @@ html, body {
 }
 
 .rec-item h4 {
-  font-size: 13.8px;
+  font-size: clamp(14px, 1.06vw, 17.5px);
   font-weight: 700;
   color: var(--agu-navy);
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
 
 .rec-item p {
-  font-size: 12.6px;
+  font-size: clamp(12.8px, 0.94vw, 15.5px);
   color: var(--ink-secondary);
-  line-height: 1.4;
+  line-height: 1.44;
 }
 
 /* ---------- Слайд 12: Финал ---------- */
@@ -1503,14 +1726,14 @@ html, body {
 .summary-hyp__title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 14.5px;
+  font-size: clamp(14.5px, 1.08vw, 17.5px);
   color: #fff;
 }
 
 .summary-hyp p {
-  font-size: 12.8px;
+  font-size: clamp(12.8px, 0.94vw, 15.2px);
   color: rgba(226, 238, 250, 0.88);
-  line-height: 1.4;
+  line-height: 1.44;
 }
 
 .qr-card {
@@ -1911,7 +2134,11 @@ html, body {
   .final-grid,
   .vs-grid,
   .split-top-row,
-  .split-top-row--tco {
+  .split-top-row--tco,
+  .stages-grid-3,
+  .stage1-top-row,
+  .stage1-charts-row,
+  .clusters-grid-2x3 {
     grid-template-columns: 1fr;
     flex: 0 0 auto;
   }

@@ -23,12 +23,12 @@ window.PRESENTATION_DATA = {
       "group_r2_fold_mean": 0.61166,
       "group_r2_fold_std": 0.14375,
       "fit_time_sec": 11.08,
-      "notes": "Участник №1: симметричные деревья CatBoost (depth=4, L2) + двухэтапная hurdle-ветка для 54,4% нулей + лог/удельные доменные признаки"
+      "notes": "Участник №1 - симметричные деревья CatBoost (depth=4, L2) + двухэтапная hurdle-ветка для 54,4% нулей + лог/удельные доменные признаки"
     },
     {
       "model_name": "Ensemble_RidgeCV_Stacking",
       "slug": "ensemble_ridgecv_stacking",
-      "model_family": "Meta-Ensemble: OOF RidgeCV Stacking",
+      "model_family": "Meta-Ensemble - OOF RidgeCV Stacking",
       "n_features": 6,
       "kfold_rmse": 0.597,
       "kfold_mae": 0.41191,
@@ -71,12 +71,12 @@ window.PRESENTATION_DATA = {
       "group_r2_fold_mean": 0.61745,
       "group_r2_fold_std": 0.14764,
       "fit_time_sec": 17.18,
-      "notes": "Участник №5 (HurdleBlend_CB_ET_Ridge): компактный FE (логи, fuel_per_capita, без сырых lat/lon), винзоризация 1-99% для линейных моделей, hurdle с нижней границей ln(2) для y>0, бленд 0.30*CB + 0.20*ET + 0.30*Hurdle + 0.20*RidgeCV."
+      "notes": "Участник №5 (HurdleBlend_CB_ET_Ridge) - компактный FE (логи, fuel_per_capita, без сырых lat/lon), винзоризация 1-99% для линейных моделей, hurdle с нижней границей ln(2) для y>0, бленд 0.30*CB + 0.20*ET + 0.30*Hurdle + 0.20*RidgeCV."
     },
     {
       "model_name": "Ensemble_Weighted_Blend",
       "slug": "ensemble_weighted_blend",
-      "model_family": "Meta-Ensemble: OOF Regularized Weighted Blending (SLSQP + L2)",
+      "model_family": "Meta-Ensemble - OOF Regularized Weighted Blending (SLSQP + L2)",
       "n_features": 6,
       "kfold_rmse": 0.59743,
       "kfold_mae": 0.42299,
@@ -100,7 +100,7 @@ window.PRESENTATION_DATA = {
     {
       "model_name": "Ensemble_Simple_Blend",
       "slug": "ensemble_simple_blend",
-      "model_family": "Meta-Ensemble: Simple Blending (mean of 6 LLMs)",
+      "model_family": "Meta-Ensemble - Simple Blending (mean of 6 LLMs)",
       "n_features": 6,
       "kfold_rmse": 0.59846,
       "kfold_mae": 0.42968,
@@ -143,7 +143,7 @@ window.PRESENTATION_DATA = {
       "group_r2_fold_mean": 0.52799,
       "group_r2_fold_std": 0.11489,
       "fit_time_sec": 1.28,
-      "notes": "Участник №2 (HurdleEnsemble_LogRegRidge_LGBM): двухэтапная hurdle-модель P(y>0) * E[y|y>0] с блендингом линейных (LogReg/Ridge) и LightGBM, без сырых lat/lon для устойчивости к GroupKFold."
+      "notes": "Участник №2 (HurdleEnsemble_LogRegRidge_LGBM) - двухэтапная hurdle-модель P(y>0) * E[y|y>0] с блендингом линейных (LogReg/Ridge) и LightGBM, без сырых lat/lon для устойчивости к GroupKFold."
     },
     {
       "model_name": "GPT",
@@ -167,7 +167,7 @@ window.PRESENTATION_DATA = {
       "group_r2_fold_mean": 0.58935,
       "group_r2_fold_std": 0.1624,
       "fit_time_sec": 19.83,
-      "notes": "Участник №6 (EV_Hurdle_CatBoost_ExtraTrees_v1): двухэтапная hurdle-модель 0.75*CatBoost + 0.25*ExtraTrees на классификации и положительной регрессии + 18 доменных признаков."
+      "notes": "Участник №6 (EV_Hurdle_CatBoost_ExtraTrees_v1) - двухэтапная hurdle-модель 0.75*CatBoost + 0.25*ExtraTrees на классификации и положительной регрессии + 18 доменных признаков."
     },
     {
       "model_name": "GigaChat",
@@ -191,7 +191,7 @@ window.PRESENTATION_DATA = {
       "group_r2_fold_mean": 0.5783,
       "group_r2_fold_std": 0.12279,
       "fit_time_sec": 0.38,
-      "notes": "Участник №3 (HurdleLGB-EN-Logistic_v1): двухэтапная hurdle-модель LogisticRegression(balanced) * (0.5*ElasticNet + 0.5*LightGBM) + 6 доменных признаков."
+      "notes": "Участник №3 (HurdleLGB-EN-Logistic_v1) - двухэтапная hurdle-модель LogisticRegression(balanced) * (0.5*ElasticNet + 0.5*LightGBM) + 6 доменных признаков."
     },
     {
       "model_name": "Kimi",
@@ -215,7 +215,7 @@ window.PRESENTATION_DATA = {
       "group_r2_fold_mean": 0.59768,
       "group_r2_fold_std": 0.14442,
       "fit_time_sec": 9.78,
-      "notes": "Участник №4 (EVHurdleBlend): 50% Hurdle (LogisticRegression * Ridge на y>0) + 50% (0.4*LGBM + 0.35*CatBoost + 0.25*Huber). FE: log1p расстояний, удаление lat/lon и 6 мультиколлинеарных колонок для устойчивости к GroupKFold."
+      "notes": "Участник №4 (EVHurdleBlend) - 50% Hurdle (LogisticRegression * Ridge на y>0) + 50% (0.4*LGBM + 0.35*CatBoost + 0.25*Huber). FE - log1p расстояний, удаление lat/lon и 6 мультиколлинеарных колонок для устойчивости к GroupKFold."
     }
   ],
   "weights": [
@@ -423,7 +423,7 @@ window.PRESENTATION_DATA = {
   "ablation": [
     {
       "algorithm": "CatBoostRegressor",
-      "feature_set": "Набор A: Только энергетика и климат",
+      "feature_set": "Набор A - Только энергетика и климат",
       "n_features": 9,
       "kfold_rmse": 0.93693,
       "kfold_mae": 0.71917,
@@ -438,7 +438,7 @@ window.PRESENTATION_DATA = {
     },
     {
       "algorithm": "CatBoostRegressor",
-      "feature_set": "Набор B: Энергетика/климат + масштаб города",
+      "feature_set": "Набор B - Энергетика/климат + масштаб города",
       "n_features": 18,
       "kfold_rmse": 0.61286,
       "kfold_mae": 0.44249,
@@ -483,7 +483,7 @@ window.PRESENTATION_DATA = {
     },
     {
       "algorithm": "CatBoostRegressor",
-      "feature_set": "Набор C: Полный (+ Экономика и Право)",
+      "feature_set": "Набор C - Полный (+ Экономика и Право)",
       "n_features": 37,
       "kfold_rmse": 0.60709,
       "kfold_mae": 0.4341,
@@ -498,7 +498,7 @@ window.PRESENTATION_DATA = {
     },
     {
       "algorithm": "ExtraTreesRegressor",
-      "feature_set": "Набор A: Только энергетика и климат",
+      "feature_set": "Набор A - Только энергетика и климат",
       "n_features": 9,
       "kfold_rmse": 0.95096,
       "kfold_mae": 0.73385,
@@ -513,7 +513,7 @@ window.PRESENTATION_DATA = {
     },
     {
       "algorithm": "ExtraTreesRegressor",
-      "feature_set": "Набор B: Энергетика/климат + масштаб города",
+      "feature_set": "Набор B - Энергетика/климат + масштаб города",
       "n_features": 18,
       "kfold_rmse": 0.64003,
       "kfold_mae": 0.46939,
@@ -558,7 +558,7 @@ window.PRESENTATION_DATA = {
     },
     {
       "algorithm": "ExtraTreesRegressor",
-      "feature_set": "Набор C: Полный (+ Экономика и Право)",
+      "feature_set": "Набор C - Полный (+ Экономика и Право)",
       "n_features": 37,
       "kfold_rmse": 0.6193,
       "kfold_mae": 0.44487,
@@ -815,7 +815,7 @@ window.PRESENTATION_DATA = {
     },
     {
       "feature": "legal_incentive_index",
-      "feature_ru": "Индекс правовых стимулов (0–1)",
+      "feature_ru": "Индекс правовых стимулов (0-1)",
       "grid_value": 0.0,
       "pdp_mean": 0.78268,
       "pdp_std": 0.01764,
@@ -823,7 +823,7 @@ window.PRESENTATION_DATA = {
     },
     {
       "feature": "legal_incentive_index",
-      "feature_ru": "Индекс правовых стимулов (0–1)",
+      "feature_ru": "Индекс правовых стимулов (0-1)",
       "grid_value": 0.1667,
       "pdp_mean": 0.79773,
       "pdp_std": 0.01164,
@@ -831,7 +831,7 @@ window.PRESENTATION_DATA = {
     },
     {
       "feature": "legal_incentive_index",
-      "feature_ru": "Индекс правовых стимулов (0–1)",
+      "feature_ru": "Индекс правовых стимулов (0-1)",
       "grid_value": 0.3333,
       "pdp_mean": 0.79971,
       "pdp_std": 0.01164,
@@ -839,7 +839,7 @@ window.PRESENTATION_DATA = {
     },
     {
       "feature": "legal_incentive_index",
-      "feature_ru": "Индекс правовых стимулов (0–1)",
+      "feature_ru": "Индекс правовых стимулов (0-1)",
       "grid_value": 0.5,
       "pdp_mean": 0.80016,
       "pdp_std": 0.01354,
@@ -847,7 +847,7 @@ window.PRESENTATION_DATA = {
     },
     {
       "feature": "legal_incentive_index",
-      "feature_ru": "Индекс правовых стимулов (0–1)",
+      "feature_ru": "Индекс правовых стимулов (0-1)",
       "grid_value": 0.6667,
       "pdp_mean": 0.81282,
       "pdp_std": 0.01742,
@@ -855,7 +855,7 @@ window.PRESENTATION_DATA = {
     },
     {
       "feature": "legal_incentive_index",
-      "feature_ru": "Индекс правовых стимулов (0–1)",
+      "feature_ru": "Индекс правовых стимулов (0-1)",
       "grid_value": 0.8333,
       "pdp_mean": 0.82582,
       "pdp_std": 0.02078,
@@ -863,7 +863,7 @@ window.PRESENTATION_DATA = {
     },
     {
       "feature": "legal_incentive_index",
-      "feature_ru": "Индекс правовых стимулов (0–1)",
+      "feature_ru": "Индекс правовых стимулов (0-1)",
       "grid_value": 1.0,
       "pdp_mean": 0.85796,
       "pdp_std": 0.0232,
@@ -872,7 +872,7 @@ window.PRESENTATION_DATA = {
   ],
   "eda_tests": [
     {
-      "Сравнение": "H2a: 1-я волна 3835-р (2022) vs Вне пилота 3835-р (все города РФ)",
+      "Сравнение": "H2a - 1-я волна 3835-р (2022) vs Вне пилота 3835-р (все города РФ)",
       "n_группа_1": 170,
       "n_группа_0": 44,
       "Медиана_1": 0.693,
@@ -884,7 +884,7 @@ window.PRESENTATION_DATA = {
       "Эффект_r": 0.338
     },
     {
-      "Сравнение": "H2b: Участие в 3835-р (волны 1+2) vs Вне пилота 3835-р",
+      "Сравнение": "H2b - Участие в 3835-р (волны 1+2) vs Вне пилота 3835-р",
       "n_группа_1": 355,
       "n_группа_0": 44,
       "Медиана_1": 0.0,
@@ -896,7 +896,7 @@ window.PRESENTATION_DATA = {
       "Эффект_r": 0.227
     },
     {
-      "Сравнение": "H2c: 1-я волна 3835-р vs Расширение 2023–2025 (волна 1)",
+      "Сравнение": "H2c - 1-я волна 3835-р vs Расширение 2023-2025 (волна 1)",
       "n_группа_1": 170,
       "n_группа_0": 185,
       "Медиана_1": 0.693,
@@ -908,7 +908,7 @@ window.PRESENTATION_DATA = {
       "Эффект_r": 0.223
     },
     {
-      "Сравнение": "H2d: Налоговая льгота (полная 0 ₽) vs Нет налоговой льготы",
+      "Сравнение": "H2d - Налоговая льгота (полная 0 ₽) vs Нет налоговой льготы",
       "n_группа_1": 145,
       "n_группа_0": 167,
       "Медиана_1": 0.693,
@@ -920,7 +920,7 @@ window.PRESENTATION_DATA = {
       "Эффект_r": 0.245
     },
     {
-      "Сравнение": "H2e: Частичная налог. льгота (≤150–272 л.с. / 50%) vs Нет льготы",
+      "Сравнение": "H2e - Частичная налог. льгота (≤150-272 л.с. / 50%) vs Нет льготы",
       "n_группа_1": 87,
       "n_группа_0": 167,
       "Медиана_1": 0.0,
@@ -932,7 +932,7 @@ window.PRESENTATION_DATA = {
       "Эффект_r": 0.094
     },
     {
-      "Сравнение": "H2f: Наличие трасс «Автодор» vs Нет трасс «Автодор»",
+      "Сравнение": "H2f - Наличие трасс «Автодор» vs Нет трасс «Автодор»",
       "n_группа_1": 189,
       "n_группа_0": 210,
       "Медиана_1": 0.693,
@@ -944,7 +944,7 @@ window.PRESENTATION_DATA = {
       "Эффект_r": 0.193
     },
     {
-      "Сравнение": "H2g: Коридор М-4 «Дон» (≤25 км) vs Вне М-4 «Дон» (внутри ЮФО)",
+      "Сравнение": "H2g - Коридор М-4 «Дон» (≤25 км) vs Вне М-4 «Дон» (внутри ЮФО)",
       "n_группа_1": 19,
       "n_группа_0": 77,
       "Медиана_1": 0.0,
@@ -956,7 +956,7 @@ window.PRESENTATION_DATA = {
       "Эффект_r": 0.177
     },
     {
-      "Сравнение": "H2h: Подвыборка БЕЗ налоговой льготы — 1-я волна 3835-р vs Вне 3835-р",
+      "Сравнение": "H2h - Подвыборка БЕЗ налоговой льготы - 1-я волна 3835-р vs Вне 3835-р",
       "n_группа_1": 56,
       "n_группа_0": 36,
       "Медиана_1": 0.0,
@@ -1011,7 +1011,7 @@ window.PRESENTATION_DATA = {
     {
       "region_name": "Краснодарский край",
       "capital": "Краснодар",
-      "tax_exemption_2026": "0 руб. только до 150 л.с. на 1 ТС (мощнее — полная ставка)",
+      "tax_exemption_2026": "0 руб. только до 150 л.с. на 1 ТС (мощнее - полная ставка)",
       "pilot_3835r_status": "1-я волна (2022) + коридор М-4 «Дон»",
       "free_parking_ev": "Есть в Сочи и Краснодаре (требуется регистрация в муниципальном реестре)",
       "avtodor_m4_access": "Прямой коридор М-4 «Дон» + Дальний западный обход Краснодара",
@@ -1019,8 +1019,8 @@ window.PRESENTATION_DATA = {
       "elec_tier1_rub_kwh_oct2026": 8.31,
       "elec_tier2_rub_kwh_oct2026": 11.7,
       "elec_tier3_rub_kwh_oct2026": 17.84,
-      "tariff_note": "1-й диапазон до 1200 кВт·ч, 2-й 1201–1850, 3-й >1850 кВт·ч",
-      "official_ev_note": "3-е место в РФ по ЭЗС (~492 по 2Chargers) и 3–4 место по парку ЭМ (>2,5–4 тыс. BEV; ~6% продаж новых ЭМ/PHEV в РФ)",
+      "tariff_note": "1-й диапазон до 1200 кВт·ч, 2-й 1201-1850, 3-й >1850 кВт·ч",
+      "official_ev_note": "3-е место в РФ по ЭЗС (~492 по 2Chargers) и 3-4 место по парку ЭМ (>2,5-4 тыс. BEV; ~6% продаж новых ЭМ/PHEV в РФ)",
       "region_population": 5842238.0,
       "region_urban_share_pct": 56.87,
       "region_density_km2": 77.4,
@@ -1058,7 +1058,7 @@ window.PRESENTATION_DATA = {
       "elec_tier1_rub_kwh_oct2026": 6.66,
       "elec_tier2_rub_kwh_oct2026": 9.25,
       "elec_tier3_rub_kwh_oct2026": 14.91,
-      "tariff_note": "Узкий 1-й диапазон для города (до 400 кВт·ч/мес) — домашняя зарядка ЭМ выводит во 2-й диапазон (9,25 руб.)",
+      "tariff_note": "Узкий 1-й диапазон для города (до 400 кВт·ч/мес) - домашняя зарядка ЭМ выводит во 2-й диапазон (9,25 руб.)",
       "official_ev_note": "ТОП-10 РФ по парку ЭМ; 7-е место в РФ по продажам новых ЭМ/PHEV (~1,9% рынка РФ)",
       "region_population": 4137335.0,
       "region_urban_share_pct": 68.77,
@@ -1136,7 +1136,7 @@ window.PRESENTATION_DATA = {
       "elec_tier1_rub_kwh_oct2026": 8.21,
       "elec_tier2_rub_kwh_oct2026": null,
       "elec_tier3_rub_kwh_oct2026": null,
-      "tariff_note": "В 2025 г. 1-й диапазон до 1200 кВт·ч (7,26 руб.), к нояб. 2026 — 8,21 руб./кВт·ч (Росстат)",
+      "tariff_note": "В 2025 г. 1-й диапазон до 1200 кВт·ч (7,26 руб.), к нояб. 2026 - 8,21 руб./кВт·ч (Росстат)",
       "official_ev_note": "Отставание по сети быстрых ЭЗС из-за отсутствия федеральных субсидий 3835-р и региональной налоговой льготы",
       "region_population": 946580.0,
       "region_urban_share_pct": 65.05,
@@ -1206,7 +1206,7 @@ window.PRESENTATION_DATA = {
     {
       "region_name": "Республика Крым",
       "capital": "Симферополь",
-      "tax_exemption_2026": "Отменена с 2025 г. (действовала в 2022–2024 гг.)",
+      "tax_exemption_2026": "Отменена с 2025 г. (действовала в 2022-2024 гг.)",
       "pilot_3835r_status": "1-я волна (2022) + трасса «Таврида»",
       "free_parking_ev": "Ограниченно (места у ЭЗС на время зарядки)",
       "avtodor_m4_access": "Нет платных участков Автодор (выход через Крымский мост к М-4)",
@@ -1214,7 +1214,7 @@ window.PRESENTATION_DATA = {
       "elec_tier1_rub_kwh_oct2026": 5.45,
       "elec_tier2_rub_kwh_oct2026": 6.91,
       "elec_tier3_rub_kwh_oct2026": null,
-      "tariff_note": "Минимальный тариф ЭЭ в ЮФО (5,45 руб. базовый, 6,91 руб. сверх лимита — Росстат 11.2026) при экстремальной цене АИ-95 (121,24 руб./л)",
+      "tariff_note": "Минимальный тариф ЭЭ в ЮФО (5,45 руб. базовый, 6,91 руб. сверх лимита - Росстат 11.2026) при экстремальной цене АИ-95 (121,24 руб./л)",
       "official_ev_note": "ТОП-10 РФ по доле ЭМ/PHEV в продажах (~6,6%); оценочно >1,5 тыс. постоянных ЭМ + высокий летний турпоток",
       "region_population": 1902249.0,
       "region_urban_share_pct": 51.21,
@@ -1245,7 +1245,7 @@ window.PRESENTATION_DATA = {
     {
       "region_name": "Севастополь",
       "capital": "Севастополь",
-      "tax_exemption_2026": "Не продлена с 2024 г. (действовала до 200 л.с. в 2021–2023 гг.)",
+      "tax_exemption_2026": "Не продлена с 2024 г. (действовала до 200 л.с. в 2021-2023 гг.)",
       "pilot_3835r_status": "1-я волна (2022)",
       "free_parking_ev": "Ограниченно (места у ЭЗС на время зарядки)",
       "avtodor_m4_access": "Нет платных участков Автодор",
@@ -1253,8 +1253,8 @@ window.PRESENTATION_DATA = {
       "elec_tier1_rub_kwh_oct2026": 5.71,
       "elec_tier2_rub_kwh_oct2026": 6.31,
       "elec_tier3_rub_kwh_oct2026": 10.8,
-      "tariff_note": "Узкий 1-й диапазон (150 кВт·ч), 2-й 151–600 кВт·ч (6,31 руб.), 3-й >600 кВт·ч (10,80 руб.), при АИ-95 = 129,27 руб./л (Росстат 11.2026)",
-      "official_ev_note": "ТОП-3 РФ по доле ЭМ/PHEV в региональных продажах (~8,4%); >26–27 быстрых ЭЗС уже к 2024 г. с дальнейшим расширением",
+      "tariff_note": "Узкий 1-й диапазон (150 кВт·ч), 2-й 151-600 кВт·ч (6,31 руб.), 3-й >600 кВт·ч (10,80 руб.), при АИ-95 = 129,27 руб./л (Росстат 11.2026)",
+      "official_ev_note": "ТОП-3 РФ по доле ЭМ/PHEV в региональных продажах (~8,4%); >26-27 быстрых ЭЗС уже к 2024 г. с дальнейшим расширением",
       "region_population": 558302.0,
       "region_urban_share_pct": 90.5,
       "region_density_km2": 646.18,
@@ -5312,22 +5312,22 @@ window.PRESENTATION_DATA = {
     {
       "file": "assets/figures/03_h2_legal_mann_whitney.png",
       "name": "03_h2_legal_mann_whitney.png",
-      "caption": "Рис. 3. Проверка H2: непараметрические тесты Манна–Уитни для правовых мер"
+      "caption": "Рис. 3. Этап 1 - непараметрические тесты Манна-Уитни для правовых мер"
     },
     {
       "file": "assets/figures/04_ufo_tco_tariff_tiers_2026.png",
       "name": "04_ufo_tco_tariff_tiers_2026.png",
-      "caption": "Рис. 4. Стоимость 100 км в ЮФО: ЭМ (диапазоны 1/2/3 и быстрая ЭЗС) vs АИ-95"
+      "caption": "Рис. 4. Стоимость 100 км в ЮФО - ЭМ (диапазоны 1/2/3 и быстрая ЭЗС) vs АИ-95"
     },
     {
       "file": "assets/figures/05_ufo_monthly_prices_2026.png",
       "name": "05_ufo_monthly_prices_2026.png",
-      "caption": "Рис. 5. Помесячная динамика цен АИ-95 и тарифов ЭЭ в ЮФО (янв.–нояб. 2026)"
+      "caption": "Рис. 5. Помесячная динамика цен АИ-95 и тарифов ЭЭ в ЮФО (янв.-нояб. 2026)"
     },
     {
       "file": "assets/figures/06_adygea_vs_krasnodar_case.png",
       "name": "06_adygea_vs_krasnodar_case.png",
-      "caption": "Рис. 6. Контрастный кейс: Республика Адыгея vs Краснодарский край"
+      "caption": "Рис. 6. Контрастный кейс - Республика Адыгея vs Краснодарский край"
     },
     {
       "file": "assets/figures/07_ufo_geo_map_ezs_m4.png",
@@ -5342,17 +5342,17 @@ window.PRESENTATION_DATA = {
     {
       "file": "assets/figures/09_llm_benchmark_comparison.png",
       "name": "09_llm_benchmark_comparison.png",
-      "caption": "Рис. 9. Бенчмарк 6 нейросетей и 3 мета-ансамблей (KFold vs GroupKFold)"
+      "caption": "Рис. 9. 6 самостоятельных моделей и 3 мета-ансамбля (KFold vs GroupKFold)"
     },
     {
       "file": "assets/figures/10_llm_error_correlation_and_weights.png",
       "name": "10_llm_error_correlation_and_weights.png",
-      "caption": "Рис. 10. Корреляция ошибок 6 ИИ и адаптивное перераспределение весов ансамбля"
+      "caption": "Рис. 10. Корреляция ошибок 6 моделей ИИ и адаптивные веса ансамбля"
     },
     {
       "file": "assets/figures/11_h1_ablation_study.png",
       "name": "11_h1_ablation_study.png",
-      "caption": "Рис. 11. Проверка H1: абляционный эксперимент (Наборы A → B → C)"
+      "caption": "Рис. 11. Главная гипотеза - абляционный эксперимент (Наборы A → B → C)"
     },
     {
       "file": "assets/figures/12_shap_summary_and_groups.png",
@@ -5362,17 +5362,17 @@ window.PRESENTATION_DATA = {
     {
       "file": "assets/figures/13_h2_legal_pdp_and_shap.png",
       "name": "13_h2_legal_pdp_and_shap.png",
-      "caption": "Рис. 13. Проверка H2: PDP и SHAP для субсидий 3835-р vs налоговой льготы"
+      "caption": "Рис. 13. Этап 1 - PDP и SHAP для субсидий 3835-р vs налоговой льготы"
     },
     {
       "file": "assets/figures/14_h3_ufo_oof_residuals.png",
       "name": "14_h3_ufo_oof_residuals.png",
-      "caption": "Рис. 14. Проверка H3: рейтинг дефицита и профицита городов ЮФО (OOF-остатки)"
+      "caption": "Рис. 14. Этап 2 - рейтинг дефицита и профицита городов ЮФО (OOF-остатки)"
     },
     {
       "file": "assets/figures/15_h3_ufo_city_clusters.png",
       "name": "15_h3_ufo_city_clusters.png",
-      "caption": "Рис. 15. Типология 96 городов ЮФО: кластеризация K-Means (K=5, PCA)"
+      "caption": "Рис. 15. Типология 96 городов ЮФО - кластеризация K-Means (K=5, PCA)"
     }
   ]
 };

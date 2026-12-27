@@ -114,19 +114,19 @@ def prepare_figures(max_width: int = 2100) -> list[dict]:
     captions = {
         "01_ezs_distribution_rf_vs_ufo.png": "Рис. 1. Распределение ЭЗС по городам РФ (n=399) и ЮФО (n=96)",
         "02_corr_heatmap_features.png": "Рис. 2. Матрица корреляций Спирмена ключевых факторов инфраструктуры",
-        "03_h2_legal_mann_whitney.png": "Рис. 3. Проверка H2: непараметрические тесты Манна–Уитни для правовых мер",
-        "04_ufo_tco_tariff_tiers_2026.png": "Рис. 4. Стоимость 100 км в ЮФО: ЭМ (диапазоны 1/2/3 и быстрая ЭЗС) vs АИ-95",
-        "05_ufo_monthly_prices_2026.png": "Рис. 5. Помесячная динамика цен АИ-95 и тарифов ЭЭ в ЮФО (янв.–нояб. 2026)",
-        "06_adygea_vs_krasnodar_case.png": "Рис. 6. Контрастный кейс: Республика Адыгея vs Краснодарский край",
+        "03_h2_legal_mann_whitney.png": "Рис. 3. Этап 1 - непараметрические тесты Манна-Уитни для правовых мер",
+        "04_ufo_tco_tariff_tiers_2026.png": "Рис. 4. Стоимость 100 км в ЮФО - ЭМ (диапазоны 1/2/3 и быстрая ЭЗС) vs АИ-95",
+        "05_ufo_monthly_prices_2026.png": "Рис. 5. Помесячная динамика цен АИ-95 и тарифов ЭЭ в ЮФО (янв.-нояб. 2026)",
+        "06_adygea_vs_krasnodar_case.png": "Рис. 6. Контрастный кейс - Республика Адыгея vs Краснодарский край",
         "07_ufo_geo_map_ezs_m4.png": "Рис. 7. Географическая карта сети ЭЗС ЮФО и коридора трассы М-4 «Дон»",
         "08_climate_solar_vs_ezs.png": "Рис. 8. Климат, солнечная инсоляция (NASA POWER) и плотность ЭЗС",
-        "09_llm_benchmark_comparison.png": "Рис. 9. Бенчмарк 6 нейросетей и 3 мета-ансамблей (KFold vs GroupKFold)",
-        "10_llm_error_correlation_and_weights.png": "Рис. 10. Корреляция ошибок 6 ИИ и адаптивное перераспределение весов ансамбля",
-        "11_h1_ablation_study.png": "Рис. 11. Проверка H1: абляционный эксперимент (Наборы A → B → C)",
+        "09_llm_benchmark_comparison.png": "Рис. 9. 6 самостоятельных моделей и 3 мета-ансамбля (KFold vs GroupKFold)",
+        "10_llm_error_correlation_and_weights.png": "Рис. 10. Корреляция ошибок 6 моделей ИИ и адаптивные веса ансамбля",
+        "11_h1_ablation_study.png": "Рис. 11. Главная гипотеза - абляционный эксперимент (Наборы A → B → C)",
         "12_shap_summary_and_groups.png": "Рис. 12. Групповой и пофакторный OOF TreeSHAP-анализ (37 признаков)",
-        "13_h2_legal_pdp_and_shap.png": "Рис. 13. Проверка H2: PDP и SHAP для субсидий 3835-р vs налоговой льготы",
-        "14_h3_ufo_oof_residuals.png": "Рис. 14. Проверка H3: рейтинг дефицита и профицита городов ЮФО (OOF-остатки)",
-        "15_h3_ufo_city_clusters.png": "Рис. 15. Типология 96 городов ЮФО: кластеризация K-Means (K=5, PCA)",
+        "13_h2_legal_pdp_and_shap.png": "Рис. 13. Этап 1 - PDP и SHAP для субсидий 3835-р vs налоговой льготы",
+        "14_h3_ufo_oof_residuals.png": "Рис. 14. Этап 2 - рейтинг дефицита и профицита городов ЮФО (OOF-остатки)",
+        "15_h3_ufo_city_clusters.png": "Рис. 15. Типология 96 городов ЮФО - кластеризация K-Means (K=5, PCA)",
     }
     manifest = []
     for src_path in sorted(src_dir.glob("*.png")):
@@ -154,6 +154,10 @@ def clean_val(v):
         return int(v)
     if isinstance(v, (np.floating,)):
         return round(float(v), 4)
+    if isinstance(v, str):
+        v = v.replace("—", "-").replace("–", "-")
+        if "http://" not in v and "https://" not in v:
+            v = v.replace(":", " -")
     return v
 
 

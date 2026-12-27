@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Электромобили и зарядная инфраструктура в России (ЮФО) — АГУ × Цифровая студия гойда</title>
-  <meta name="description" content="Интерактивная презентация учебной практики АГУ (Тема №3): анализ зарядной инфраструктуры России и ЮФО, бенчмарк 6 нейросетей и мета-ансамбли, правовые и экономические факторы." />
+  <title>Электромобили и зарядная инфраструктура в России (ЮФО) - АГУ × Цифровая студия ГОЙДА</title>
+  <meta name="description" content="Интерактивная презентация учебной практики АГУ (Тема №3) - анализ зарядной инфраструктуры России и ЮФО, 6 самостоятельных моделей ИИ и 3 мета-ансамбля, правовые и экономические факторы." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <div class="progress-track" aria-hidden="true">
@@ -26,7 +26,7 @@
           <div class="brand-lockup">
             <img src="assets/brand/agu-logo-white.png" alt="Адыгейский государственный университет" class="brand-lockup__agu" />
             <span class="brand-lockup__x" aria-hidden="true">×</span>
-            <img src="assets/brand/goyda-logo-white.png" alt="Цифровая студия гойда" class="brand-lockup__goyda" />
+            <img src="assets/brand/goyda-logo-white.png" alt="Цифровая студия ГОЙДА" class="brand-lockup__goyda" />
           </div>
           <div class="hero-dept">
             <strong>НОК «Институт точных наук и цифровых технологий»</strong><br />
@@ -40,12 +40,12 @@
             Электромобили и зарядная инфраструктура в России <span>(фокус на ЮФО)</span>
           </h1>
           <p class="hero-subtitle">
-            Количественный анализ правовых, экономических и энергетических детерминант развития сети ЭЗС на данных 399 городов РФ, 6 независимых нейросетей и мета-ансамблей
+            Количественный анализ правовых, экономических и энергетических детерминант развития сети ЭЗС на данных 399 городов РФ, 6 самостоятельных моделей ИИ и 3 мета-ансамблей
           </p>
           <div class="hero-meta-bar">
-            <span><strong>Выполнил:</strong> В. А. Вощетинский (гр. 3ИВТ_ТИИ)</span>
-            <span><strong>Руководитель:</strong> П. Ю. Бучацкий</span>
-            <span><strong>Площадка:</strong> АГУ × Цифровая студия гойда • Майкоп, 2026</span>
+            <span><strong>Выполнил</strong> - В. А. Вощетинский (гр. 3ИВТ_ТИИ)</span>
+            <span><strong>Руководитель</strong> - П. Ю. Бучацкий</span>
+            <span><strong>Площадка</strong> - АГУ × Цифровая студия ГОЙДА • Майкоп, 2026</span>
           </div>
         </div>
 
@@ -70,14 +70,14 @@
       </div>
     </section>
 
-    <!-- ==================== СЛАЙД 2: ПРОБЛЕМА И ГИПОТЕЗЫ ==================== -->
-    <section class="slide slide--hyp" data-title="Проблема исследования и гипотезы H1–H4">
+    <!-- ==================== СЛАЙД 2: ПРОБЛЕМА И ГЛАВНАЯ ГИПОТЕЗА ==================== -->
+    <section class="slide slide--hyp" data-title="Проблема исследования, главная гипотеза и 3 этапа проверки">
       <div class="circuit-strip circuit-strip--subtle"></div>
       <div class="slide-inner">
         <header class="slide-header">
           <div class="slide-header__left">
             <div class="slide-kicker"><span class="badge-num">02</span> Постановка задачи</div>
-            <h2 class="slide-title">Проблема исследования (Тема №3) и 4 гипотезы H1–H4</h2>
+            <h2 class="slide-title">Проблема исследования (Тема №3) и главная гипотеза</h2>
           </div>
           <div class="slide-header__brand">
             <img src="assets/brand/agu-logo.png" alt="АГУ" />
@@ -85,57 +85,55 @@
         </header>
 
         <div class="callout callout--crimson">
-          <strong>Главный исследовательский вопрос:</strong> какие правовые и экономические аспекты (помимо собственно энергетических и климатических) определяют неравномерное внедрение электротранспорта и ЭЗС в городах России и Южного федерального округа?
+          <strong>Главный исследовательский вопрос</strong> - какие правовые и экономические аспекты (помимо собственно энергетических и климатических) определяют неравномерное внедрение электротранспорта и ЭЗС в городах России и Южного федерального округа?
         </div>
 
-        <div class="hyp-grid">
-          <article class="hyp-card">
-            <div class="hyp-card__head">
-              <span class="hyp-id">H1 • Главная исследовательская</span>
-              <span class="pill pill--blue">Абляция + SHAP</span>
-            </div>
-            <p><strong>Право и экономика важнее чистой энергетики и климата.</strong> Насыщенность городов ЭЗС определяется масштабом города, доходами/TCO и господдержкой сильнее, чем тарифом ЭЭ и температурой.</p>
-            <div class="hyp-method"><strong>Проверка:</strong> Ablation Study (Наборы A → B → C) и групповой OOF TreeSHAP по 4 блокам (37 признаков).</div>
-          </article>
+        <article class="main-hyp-card">
+          <div class="hyp-card__head">
+            <span class="main-hyp-badge">Главная гипотеза исследования</span>
+            <span class="pill pill--blue">Абляция A → B → C + OOF TreeSHAP</span>
+          </div>
+          <h3 class="main-hyp-title">
+            Право и экономика важнее чистой энергетики и климата для развития электромобильной отрасли
+          </h3>
+          <p class="main-hyp-desc">
+            Насыщенность городов ЭЗС определяется масштабом города, доходами/TCO и господдержкой сильнее, чем тарифом ЭЭ и температурой.
+          </p>
+        </article>
 
+        <div class="stages-grid-3">
           <article class="hyp-card hyp-card--crimson">
             <div class="hyp-card__head">
-              <span class="hyp-id">H2 • Правовая эффективность</span>
-              <span class="pill pill--red">PDP + Манна–Уитни</span>
+              <span class="hyp-id">Этап 1</span>
+              <span class="pill pill--red">PDP + Манна-Уитни</span>
             </div>
-            <p><strong>Федеральные субсидии 3835-р эффективнее налоговой льготы.</strong> Прямое софинансирование быстрых ЭЗС (1-я волна 2022) и трасса М-4 влияют сильнее, чем урезанная льгота ≤ 150 л.с.</p>
-            <div class="hyp-method"><strong>Проверка:</strong> SHAP + Partial Dependence Plots + непараметрический тест Манна–Уитни (8 срезов).</div>
+            <h4 class="stage-subtitle">Правовая эффективность развития электромобильной отрасли</h4>
+            <p>Прямое софинансирование быстрых ЭЗС 1-й волны 2022 и трасса М-4 влияют сильнее, чем урезанная льгота ≤ 150 л.с.</p>
           </article>
 
           <article class="hyp-card hyp-card--teal">
             <div class="hyp-card__head">
-              <span class="hyp-id">H3 • Прикладная по ЮФО</span>
+              <span class="hyp-id">Этап 2</span>
               <span class="pill pill--green">OOF-остатки + K-Means</span>
             </div>
-            <p><strong>Инфраструктурная поляризация ЮФО.</strong> Несмотря на мягкий климат и выгоду ЭМ, ряд городов округа (Астрахань, Ростов, Майкоп, Элиста) имеют значимый дефицит ЭЗС против прогноза.</p>
-            <div class="hyp-method"><strong>Проверка:</strong> честные OOF-остатки ансамбля для 96 городов ЮФО, кластеризация K=5, кейс Адыгея vs Кубань.</div>
+            <h4 class="stage-subtitle">Проверка гипотезы на ЮФО</h4>
+            <p>Несмотря на мягкий климат и выгоду ЭМ, города ЮФО имеют значимый дефицит ЭЗС против прогноза из-за правовых и тарифных барьеров.</p>
           </article>
 
           <article class="hyp-card hyp-card--amber">
             <div class="hyp-card__head">
-              <span class="hyp-id">H4 • Методологическая ML</span>
-              <span class="pill pill--amber">6 ИИ + Бутстрэп</span>
+              <span class="hyp-id">Этап 3</span>
+              <span class="pill pill--amber">6 ИИ + Мета-ансамбли</span>
             </div>
-            <p><strong>Мета-ансамбль 6 ИИ превосходит одиночные модели.</strong> Объединение моделей от Gemini, Claude, DeepSeek, GPT, GigaChat и Kimi повышает точность и устойчивость на новых регионах.</p>
-            <div class="hyp-method"><strong>Проверка:</strong> единый бриф, KFold(5) + GroupKFold(5 по region_name), 10 000 бутстрэп-выборок.</div>
+            <h4 class="stage-subtitle">Построение моделей и мета-ансамблей для проверки гипотезы</h4>
+            <p>6 больших языковых моделей Gemini, Claude, DeepSeek, GPT, GigaChat и Kimi создают по единому промпту модели для решения задачи, из которых строятся мета-ансамбли.</p>
           </article>
-        </div>
-
-        <div class="pipeline-strip">
-          <span><strong>Целевая переменная:</strong> <span class="mono">target_log_ezs = ln(1 + ezs_count_15km)</span></span>
-          <span><strong>Особенность данных:</strong> <span class="mono">54,4%</span> нулей → все 6 ИИ выбрали Hurdle-архитектуру</span>
-          <span><strong>Воспроизводимость:</strong> <span class="mono">RANDOM_STATE = 42</span>, 0 утечек таргета</span>
         </div>
       </div>
     </section>
 
     <!-- ==================== СЛАЙД 3: АРХИТЕКТУРА ДАННЫХ ==================== -->
-    <section class="slide" data-title="Архитектура данных и источники">
+    <section class="slide" data-title="Архитектура данных и верифицированные источники">
       <div class="circuit-strip circuit-strip--subtle"></div>
       <div class="slide-inner">
         <header class="slide-header">
@@ -157,19 +155,19 @@
               </div>
               <div class="source-grid" style="gap:8px;">
                 <div class="source-box" style="padding:8px 10px;">
-                  <div class="source-box__title"><span>1. Росстат (ноябрь 2026)</span><span class="pill pill--blue">SRC-02–07</span></div>
-                  <p>Файл <span class="mono">sred_potreb_cen_11-2026.xlsx</span> (17,6 МБ): АИ-95, тарифы ЭЭ с 01.10.2026, ВРП, доходы, автомобилизация 399 городов.</p>
+                  <div class="source-box__title"><span>1. Росстат (ноябрь 2026)</span><span class="pill pill--blue">SRC-02-07</span></div>
+                  <p>Файл <span class="mono">sred_potreb_cen_11-2026.xlsx</span> (17,6 МБ) - АИ-95, тарифы ЭЭ с 01.10.2026, ВРП, доходы, автомобилизация 399 городов.</p>
                 </div>
                 <div class="source-box" style="padding:8px 10px;">
                   <div class="source-box__title"><span>2. OpenStreetMap (дек. 2026)</span><span class="pill pill--green">SRC-01</span></div>
-                  <p>Overpass API: <strong>1 702 ЭЗС</strong> РФ (551 быстрая DC), коннекторы (<span class="mono">CCS2/GB/T/CHAdeMO</span>) и плотность АЗС в радиусе 15 км.</p>
+                  <p>Overpass API - <strong>1 702 ЭЗС</strong> РФ (551 быстрая DC), коннекторы (<span class="mono">CCS2/GB/T/CHAdeMO</span>) и плотность АЗС в радиусе 15 км.</p>
                 </div>
                 <div class="source-box" style="padding:8px 10px;">
-                  <div class="source-box__title"><span>3. NASA POWER (1991–2020)</span><span class="pill pill--amber">SRC-08</span></div>
-                  <p>30-летняя климатология по 399 городам: средняя/мин. t января, морозные мес. (&lt;0 °C) и солнечная инсоляция (кВт·ч/м²·сут).</p>
+                  <div class="source-box__title"><span>3. NASA POWER (1991-2020)</span><span class="pill pill--amber">SRC-08</span></div>
+                  <p>30-летняя климатология по 399 городам - средняя/мин. t января, морозные мес. (&lt;0 °C) и солнечная инсоляция (кВт·ч/м²·сут).</p>
                 </div>
                 <div class="source-box" style="padding:8px 10px;">
-                  <div class="source-box__title"><span>4. НПА 85 субъектов РФ</span><span class="pill pill--red">SRC-09–11</span></div>
+                  <div class="source-box__title"><span>4. НПА 85 субъектов РФ</span><span class="pill pill--red">SRC-09-11</span></div>
                   <p>Распоряжение <strong>№ 3835-р</strong>, ст. 356 НК РФ (налог, лимиты л.с.), диапазоны ФАС № 1130/25, парковки, «Автодор», СП МЧС 2026.</p>
                 </div>
               </div>
@@ -178,7 +176,7 @@
             <div class="col-stack" style="gap:9px;">
               <div class="card" style="padding:11px 14px; gap:7px;">
                 <div class="card-title" style="font-size:13.8px;">
-                  <span>Итоговая витрина <span class="mono">dataset.csv</span>: 399 × 47 (37 ML-признаков)</span>
+                  <span>Итоговая витрина <span class="mono">dataset.csv</span> - 399 × 47 (37 ML-признаков)</span>
                 </div>
                 <div class="grid-4" style="gap:7px;">
                   <div class="mini-stat" style="padding:6px 8px;">
@@ -202,10 +200,10 @@
 
               <div class="card card--tint" style="flex:1; padding:10px 14px; gap:5px; justify-content:center;">
                 <div class="card-title" style="font-size:14px;"><span>Контроль качества данных и защита от утечек</span><span class="pill pill--green">0 пропусков</span></div>
-                <p style="font-size:12.3px; color:var(--ink-secondary); line-height:1.4;">
-                  • <strong>Охват:</strong> все 96 городов ЮФО + 303 города РФ (≥ 45 тыс. жит. и адм. центры).<br />
-                  • <strong>Нули (54,4%):</strong> обусловили переход всех 6 ИИ к двухэтапной Hurdle-модели.<br />
-                  • <strong>Анти-утечка:</strong> исключены все производные от числа ЭЗС; <span class="mono">GroupKFold</span> строго по <span class="mono">region_name</span>.
+                <p style="font-size:clamp(12px, 0.88vw, 14px); color:var(--ink-secondary); line-height:1.42;">
+                  • <strong>Охват</strong> - все 96 городов ЮФО + 303 города РФ (≥ 45 тыс. жит. и адм. центры).<br />
+                  • <strong>Нули (54,4%)</strong> - обусловили переход всех 6 моделей ИИ к двухэтапной Hurdle-схеме.<br />
+                  • <strong>Анти-утечка</strong> - исключены все производные от числа ЭЗС; <span class="mono">GroupKFold</span> строго по <span class="mono">region_name</span>.
                 </p>
               </div>
             </div>
@@ -225,13 +223,13 @@
     </section>
 
     <!-- ==================== СЛАЙД 4: ПАРАДОКСЫ ЮФО + КАЛЬКУЛЯТОР ==================== -->
-    <section class="slide" data-title="Парадоксы ЮФО: тарифные диапазоны и калькулятор 100 км">
+    <section class="slide" data-title="Парадоксы ЮФО - тарифные диапазоны и калькулятор 100 км">
       <div class="circuit-strip circuit-strip--subtle"></div>
       <div class="slide-inner">
         <header class="slide-header">
           <div class="slide-header__left">
             <div class="slide-kicker"><span class="badge-num">04</span> Интерактивный TCO-анализ ЮФО</div>
-            <h2 class="slide-title">Парадоксы ЮФО: тарифные диапазоны 2026 и стоимость 100 км</h2>
+            <h2 class="slide-title">Парадоксы ЮФО - тарифные диапазоны 2026 и стоимость 100 км</h2>
           </div>
           <div class="slide-header__brand">
             <img src="assets/brand/agu-logo.png" alt="АГУ" />
@@ -249,7 +247,7 @@
               <div class="region-pills" id="tcoRegionPills" role="group" aria-label="Выбор субъекта ЮФО"></div>
 
               <div class="toolbar-row">
-                <span class="muted" style="font-size:12.2px;"><strong>Сценарий зарядки ЭМ:</strong></span>
+                <span class="muted" style="font-size:12.4px;"><strong>Сценарий зарядки ЭМ</strong></span>
                 <div class="seg-group" id="tcoTierSwitch">
                   <button type="button" class="seg-btn is-active" data-tier="t1">1-й диапазон</button>
                   <button type="button" class="seg-btn" data-tier="t2">2-й диапазон</button>
@@ -260,17 +258,17 @@
 
               <div class="tco-controls">
                 <label class="slider-field">
-                  <span>Расход электромобиля: <strong id="evConsVal">18</strong> кВт·ч / 100 км</span>
+                  <span>Расход электромобиля - <strong id="evConsVal">18</strong> кВт·ч / 100 км</span>
                   <input type="range" id="evConsSlider" min="14" max="24" step="1" value="18" />
                 </label>
                 <label class="slider-field">
-                  <span>Расход ДВС (АИ-95): <strong id="iceConsVal">9,0</strong> л / 100 км</span>
+                  <span>Расход ДВС (АИ-95) - <strong id="iceConsVal">9,0</strong> л / 100 км</span>
                   <input type="range" id="iceConsSlider" min="7" max="13" step="0.5" value="9" />
                 </label>
               </div>
 
               <div class="callout">
-                <strong>Тарифный парадокс 2026:</strong> в Крыму и Севастополе самый дешёвый базовый кВт·ч (<span class="mono">5,45–5,71 ₽</span>) и рекордный АИ-95 (<span class="mono">121–129 ₽/л</span>, выгода <strong>11×</strong>), но узкий 1-й диапазон (<span class="mono">150 кВт·ч/мес</span>; в Ростове — <span class="mono">400</span>) мгновенно выводит домашнюю зарядку во 2–3-й диапазоны.
+                <strong>Тарифный парадокс 2026</strong> - в Крыму и Севастополе самый дешёвый базовый кВт·ч (<span class="mono">5,45-5,71 ₽</span>) и рекордный АИ-95 (<span class="mono">121-129 ₽/л</span>, выгода <strong>11×</strong>), но узкий 1-й диапазон (<span class="mono">150 кВт·ч/мес</span>; в Ростове - <span class="mono">400</span>) мгновенно выводит домашнюю зарядку во 2-3-й диапазоны.
               </div>
             </div>
 
@@ -281,12 +279,12 @@
             </div>
           </div>
 
-          <div class="fig-card fig-card--panoramic" data-figure="assets/figures/04_ufo_tco_tariff_tiers_2026.png" data-caption="Рис. 4. Стоимость 100 км в ЮФО: ЭМ (1/2/3 диапазоны и публичная ЭЗС) vs АИ-95">
+          <div class="fig-card fig-card--panoramic" data-figure="assets/figures/04_ufo_tco_tariff_tiers_2026.png" data-caption="Рис. 4. Стоимость 100 км в ЮФО - ЭМ (диапазоны 1/2/3 и быстрая ЭЗС) vs АИ-95">
             <div class="fig-card__img-wrap">
               <img src="assets/figures/04_ufo_tco_tariff_tiers_2026.png" alt="TCO по диапазонам тарифов ЮФО" loading="lazy" />
             </div>
             <div class="fig-card__cap">
-              <span>Рис. 4. Экономика 100 км пробега в 8 субъектах ЮФО (ноябрь 2026 г.): ДВС vs ЭМ по диапазонам тарифов</span>
+              <span>Рис. 4. Экономика 100 км пробега в 8 субъектах ЮФО (ноябрь 2026 г.) - ДВС vs ЭМ по диапазонам тарифов</span>
               <span class="fig-card__zoom">🔍 Увеличить</span>
             </div>
           </div>
@@ -294,14 +292,14 @@
       </div>
     </section>
 
-    <!-- ==================== СЛАЙД 5: БЕНЧМАРК 6 ИИ (H4) ==================== -->
-    <section class="slide" data-title="Интерактивный бенчмарк 6 нейросетей и мета-ансамбли (H4)">
+    <!-- ==================== СЛАЙД 5: 6 САМОСТОЯТЕЛЬНЫХ МОДЕЛЕЙ И 3 МЕТА-АНСАМБЛЯ ==================== -->
+    <section class="slide" data-title="6 самостоятельных моделей и 3 мета-ансамбля">
       <div class="circuit-strip circuit-strip--subtle"></div>
       <div class="slide-inner">
         <header class="slide-header">
           <div class="slide-header__left">
-            <div class="slide-kicker"><span class="badge-num">05</span> Проверка гипотезы H4</div>
-            <h2 class="slide-title">Бенчмарк 6 нейросетей и 3 мета-ансамблей (KFold vs GroupKFold)</h2>
+            <div class="slide-kicker"><span class="badge-num">05</span> Этап 3 проверки гипотезы</div>
+            <h2 class="slide-title">6 самостоятельных моделей и 3 мета-ансамбля (KFold vs GroupKFold)</h2>
           </div>
           <div class="slide-header__brand">
             <img src="assets/brand/agu-logo.png" alt="АГУ" />
@@ -328,24 +326,24 @@
             <div class="callout" id="benchInsight" style="margin-top:auto;"></div>
           </div>
 
-          <div style="display:flex; flex-direction:column; gap:12px; min-height:0;">
+          <div class="col-stack">
             <div class="card">
               <div class="card-title">
                 <span>Адаптивные веса Weighted Blend (<span id="weightsSchemeLabel">KFold</span>)</span>
                 <span class="pill pill--blue">SLSQP + L2</span>
               </div>
               <div class="weights-grid" id="weightsGrid"></div>
-              <p class="muted" style="font-size:12px;">
+              <p class="muted" style="font-size:clamp(11.8px, 0.85vw, 13.5px);">
                 При смене протокола на <span class="mono">GroupKFold</span> ансамбль автоматически снижает вес неустойчивого <strong>DeepSeek</strong> с <span class="mono">28,9%</span> до <span class="mono">2,6%</span>, перераспределяя доверие к <strong>Claude / GPT / Kimi</strong>.
               </p>
             </div>
 
-            <div class="fig-card" style="flex:1;" data-figure="assets/figures/09_llm_benchmark_comparison.png" data-caption="Рис. 9. Сравнение 6 нейросетей и 3 мета-ансамблей (KFold vs GroupKFold)">
+            <div class="fig-card" style="flex:1;" data-figure="assets/figures/09_llm_benchmark_comparison.png" data-caption="Рис. 9. 6 самостоятельных моделей и 3 мета-ансамбля (KFold vs GroupKFold)">
               <div class="fig-card__img-wrap">
-                <img src="assets/figures/09_llm_benchmark_comparison.png" alt="Бенчмарк 6 ИИ" loading="lazy" />
+                <img src="assets/figures/09_llm_benchmark_comparison.png" alt="Сравнение 6 моделей ИИ и 3 мета-ансамблей" loading="lazy" />
               </div>
               <div class="fig-card__cap">
-                <span>Рис. 9. Полная сводка бенчмарка 6 ИИ</span>
+                <span>Рис. 9. Полная сводка 6 моделей ИИ и 3 мета-ансамблей</span>
                 <span class="fig-card__zoom">🔍 Увеличить</span>
               </div>
             </div>
@@ -354,13 +352,13 @@
       </div>
     </section>
 
-    <!-- ==================== СЛАЙД 6: ПРОВЕРКА H1 (ABLATION + SHAP) ==================== -->
-    <section class="slide" data-title="Проверка H1: Абляционный тест и групповой SHAP">
+    <!-- ==================== СЛАЙД 6: ПРЯМАЯ ПРОВЕРКА ГЛАВНОЙ ГИПОТЕЗЫ ==================== -->
+    <section class="slide" data-title="Абляционный тест (A → B → C) и групповой SHAP">
       <div class="circuit-strip circuit-strip--subtle"></div>
       <div class="slide-inner">
         <header class="slide-header">
           <div class="slide-header__left">
-            <div class="slide-kicker"><span class="badge-num">06</span> Проверка гипотезы H1 • Подтверждена</div>
+            <div class="slide-kicker"><span class="badge-num">06</span> Главная гипотеза • Подтверждена</div>
             <h2 class="slide-title">Абляционный тест (A → B → C) и групповой TreeSHAP</h2>
           </div>
           <div class="slide-header__brand">
@@ -380,9 +378,9 @@
 
             <div class="tco-bars" id="ablationBars"></div>
 
-            <div class="fig-card" style="flex:1; margin-top:4px;" data-figure="assets/figures/11_h1_ablation_study.png" data-caption="Рис. 11. Проверка H1: абляционный тест на единых фолдах CV (Наборы A → B → C)">
+            <div class="fig-card" style="flex:1; margin-top:4px;" data-figure="assets/figures/11_h1_ablation_study.png" data-caption="Рис. 11. Главная гипотеза - абляционный эксперимент (Наборы A → B → C)">
               <div class="fig-card__img-wrap">
-                <img src="assets/figures/11_h1_ablation_study.png" alt="Абляционный тест H1" loading="lazy" />
+                <img src="assets/figures/11_h1_ablation_study.png" alt="Абляционный эксперимент" loading="lazy" />
               </div>
               <div class="fig-card__cap">
                 <span>Рис. 11. Прирост точности (CatBoost и ExtraTrees)</span>
@@ -413,18 +411,18 @@
         </div>
 
         <div class="callout">
-          <strong>Вывод по H1:</strong> одна лишь энергетика и климат (Набор A) объясняют только <span class="mono">R² = 0,372</span> (<span class="mono">0,206</span> на GroupKFold). Добавление масштаба города, экономики и права удваивает качество до <span class="mono">R² = 0,748 / 0,687</span>; вклад <strong>Экономики (18,09%) + Права (8,30%) = 26,39%</strong> в <strong>2,22 раза</strong> превышает Энергетику и климат (<strong>11,91%</strong>).
+          <strong>Вывод по главной гипотезе</strong> - одна лишь энергетика и климат (Набор A) объясняют только <span class="mono">R² = 0,372</span> (<span class="mono">0,206</span> на GroupKFold). Добавление масштаба города, экономики и права удваивает качество до <span class="mono">R² = 0,748 / 0,687</span>; вклад <strong>Экономики (18,09%) + Права (8,30%) = 26,39%</strong> в <strong>2,22 раза</strong> превышает Энергетику и климат (<strong>11,91%</strong>).
         </div>
       </div>
     </section>
 
-    <!-- ==================== СЛАЙД 7: ПРОВЕРКА H2 ==================== -->
-    <section class="slide" data-title="Проверка H2: Субсидии 3835-р vs налоговая льгота ≤150 л.с.">
+    <!-- ==================== СЛАЙД 7: ЭТАП 1 ПРОВЕРКИ ГИПОТЕЗЫ (МАКЕТ 2+ТАБЛИЦА СВЕРХУ, 2 ГРАФИКА СНИЗУ) ==================== -->
+    <section class="slide slide--stage1" data-title="Этап 1 - субсидии 3835-р vs налоговая льгота ≤ 150 л.с.">
       <div class="circuit-strip circuit-strip--subtle"></div>
       <div class="slide-inner">
         <header class="slide-header">
           <div class="slide-header__left">
-            <div class="slide-kicker"><span class="badge-num">07</span> Проверка гипотезы H2 • Подтверждена</div>
+            <div class="slide-kicker"><span class="badge-num">07</span> Этап 1 проверки гипотезы • Подтверждено</div>
             <h2 class="slide-title">Субсидии 3835-р vs налоговая льгота ≤ 150 л.с.</h2>
           </div>
           <div class="slide-header__brand">
@@ -432,29 +430,29 @@
           </div>
         </header>
 
-        <div class="grid-2-wide-left">
-          <div class="col-stack">
+        <div class="stage1-layout">
+          <div class="stage1-top-row">
             <div class="vs-grid">
-              <div class="card card--teal" style="padding:11px 13px; gap:5px;">
+              <div class="card card--teal stage1-mini-card">
                 <div class="card-title">
                   <span>Субсидии 3835-р (1-я волна)</span>
                   <span class="pill pill--green">Эффективно</span>
                 </div>
-                <div class="mini-stat__val mini-stat__val--green" style="font-size:15.5px;">#3 из 37 признаков</div>
-                <p style="font-size:12.2px; line-height:1.36;">
-                  • <span class="mono">mean |SHAP| = 0,0521</span> (<strong>4,17%</strong>) — в <strong>3,1×</strong> выше налога.<br />
-                  • PDP <span class="mono">0 → 2</span>: <strong>+24,1%</strong> к экв. ЭЗС (в <strong>4,6×</strong> сильнее налога).<br />
-                  • Манна–Уитни: <span class="mono">p = 0,00023</span>, эффект <span class="mono">r = 0,338</span>.
+                <div class="mini-stat__val mini-stat__val--green">#3 из 37 признаков</div>
+                <p>
+                  • <span class="mono">mean |SHAP| = 0,0521</span> (<strong>4,17%</strong>) - в <strong>3,1×</strong> выше налога.<br />
+                  • PDP <span class="mono">0 → 2</span> даёт <strong>+24,1%</strong> к экв. ЭЗС (в <strong>4,6×</strong> сильнее налога).<br />
+                  • Манна-Уитни - <span class="mono">p = 0,00023</span>, эффект <span class="mono">r = 0,338</span>.
                 </p>
               </div>
 
-              <div class="card card--crimson" style="padding:11px 13px; gap:5px;">
+              <div class="card card--crimson stage1-mini-card">
                 <div class="card-title">
                   <span>Льгота на налог ≤ 150 л.с.</span>
                   <span class="pill pill--red">Не значима</span>
                 </div>
-                <div class="mini-stat__val mini-stat__val--crimson" style="font-size:15.5px;">p = 0,164 (r = 0,094)</div>
-                <p style="font-size:12.2px; line-height:1.36;">
+                <div class="mini-stat__val mini-stat__val--crimson">p = 0,164 (r = 0,094)</div>
+                <p>
                   • <span class="mono">mean |SHAP| = 0,0166</span> (<strong>1,33%</strong>), PDP всего <strong>+4,8%</strong>.<br />
                   • <strong>Полная льгота 0 ₽</strong> значима (<span class="mono">p = 0,000045</span>, <span class="mono">r = 0,245</span>).<br />
                   • <strong>Лимит ≤ 150 л.с.</strong> (Кубань, Волгоград) отсекает современные ЭМ.
@@ -462,9 +460,9 @@
               </div>
             </div>
 
-            <div class="card" style="flex:1; padding:11px 13px;">
+            <div class="card stage1-table-card">
               <div class="card-title">
-                <span>Тесты Манна–Уитни (399 городов)</span>
+                <span>Тесты Манна-Уитни (399 городов)</span>
                 <span class="pill pill--blue">eda_hypothesis_tests.csv</span>
               </div>
               <div class="data-table-wrap">
@@ -481,26 +479,26 @@
                   <tbody></tbody>
                 </table>
               </div>
-              <p class="muted" style="font-size:11.6px; line-height:1.34;">
-                <strong>Нюанс М-4 «Дон»:</strong> флаг <span class="mono">on_m4_don</span> даёт <span class="mono">p = 0,138</span> и SHAP <span class="mono">0,24%</span> — трассовые ЭЗС стоят на МФЗ вне 15-км радиуса малых городов, а трафик перехватывается <span class="mono">fuel_stations_15km</span>.
-              </p>
             </div>
           </div>
 
-          <div class="col-stack">
-            <div class="fig-tabs-bar">
-              <div class="seg-group" id="h2FigTabs">
-                <button type="button" class="seg-btn is-active" data-fig="assets/figures/13_h2_legal_pdp_and_shap.png" data-cap="Рис. 13. Проверка H2: PDP и SHAP правовых мер поддержки ЭЗС">Рис. 13: PDP и SHAP</button>
-                <button type="button" class="seg-btn" data-fig="assets/figures/03_h2_legal_mann_whitney.png" data-cap="Рис. 3. Непараметрическое сравнение плотности ЭЗС по правовым режимам">Рис. 3: Манна–Уитни</button>
-              </div>
-              <span class="muted" style="font-size:11.5px;">Клик по графику → зум</span>
-            </div>
-            <div class="fig-card" id="h2FigCard" style="flex:1;" data-figure="assets/figures/13_h2_legal_pdp_and_shap.png" data-caption="Рис. 13. Проверка H2: PDP и SHAP правовых мер поддержки ЭЗС">
+          <div class="stage1-charts-row">
+            <div class="fig-card" data-figure="assets/figures/03_h2_legal_mann_whitney.png" data-caption="Рис. 3. Этап 1 - непараметрические тесты Манна-Уитни для правовых мер">
               <div class="fig-card__img-wrap">
-                <img id="h2FigImg" src="assets/figures/13_h2_legal_pdp_and_shap.png" alt="PDP и SHAP правовых мер" loading="lazy" />
+                <img src="assets/figures/03_h2_legal_mann_whitney.png" alt="Непараметрическое сравнение плотности ЭЗС по правовым режимам" loading="lazy" />
               </div>
               <div class="fig-card__cap">
-                <span id="h2FigCap">Рис. 13. Кривые PDP и SHAP (3835-р vs налог)</span>
+                <span>Рис. 3. Непараметрическое сравнение плотности ЭЗС по правовым режимам</span>
+                <span class="fig-card__zoom">🔍 Увеличить</span>
+              </div>
+            </div>
+
+            <div class="fig-card" data-figure="assets/figures/13_h2_legal_pdp_and_shap.png" data-caption="Рис. 13. Этап 1 - PDP и SHAP для субсидий 3835-р vs налоговой льготы">
+              <div class="fig-card__img-wrap">
+                <img src="assets/figures/13_h2_legal_pdp_and_shap.png" alt="Кривые PDP и SHAP для субсидий 3835-р и налоговой льготы" loading="lazy" />
+              </div>
+              <div class="fig-card__cap">
+                <span>Рис. 13. Кривые PDP и SHAP (субсидии 3835-р vs налоговая льгота)</span>
                 <span class="fig-card__zoom">🔍 Увеличить</span>
               </div>
             </div>
@@ -509,13 +507,13 @@
       </div>
     </section>
 
-    <!-- ==================== СЛАЙД 8: ПРОВЕРКА H3 (96 ГОРОДОВ + КАРТА) ==================== -->
-    <section class="slide" data-title="Проверка H3: Интерактивный рейтинг 96 городов ЮФО и карта ЭЗС">
+    <!-- ==================== СЛАЙД 8: ЭТАП 2 ПРОВЕРКИ ГИПОТЕЗЫ (96 ГОРОДОВ + КАРТА) ==================== -->
+    <section class="slide" data-title="Этап 2 - рейтинг 96 городов ЮФО и интерактивная карта ЭЗС">
       <div class="circuit-strip circuit-strip--subtle"></div>
       <div class="slide-inner">
         <header class="slide-header">
           <div class="slide-header__left">
-            <div class="slide-kicker"><span class="badge-num">08</span> Проверка гипотезы H3 • Подтверждена</div>
+            <div class="slide-kicker"><span class="badge-num">08</span> Этап 2 проверки гипотезы • Подтверждено</div>
             <h2 class="slide-title">Рейтинг дефицита и профицита 96 городов ЮФО (OOF-остатки)</h2>
           </div>
           <div class="slide-header__brand">
@@ -585,7 +583,7 @@
               </div>
             </div>
 
-            <div class="fig-card" id="h3FigCard" style="flex:1; display:none;" data-figure="assets/figures/14_h3_ufo_oof_residuals.png" data-caption="Рис. 14. Рейтинг дефицитных и профицитных городов ЮФО по OOF-остаткам">
+            <div class="fig-card" id="h3FigCard" style="flex:1; display:none;" data-figure="assets/figures/14_h3_ufo_oof_residuals.png" data-caption="Рис. 14. Этап 2 - рейтинг дефицита и профицита городов ЮФО (OOF-остатки)">
               <div class="fig-card__img-wrap">
                 <img id="h3FigImg" src="assets/figures/14_h3_ufo_oof_residuals.png" alt="Рейтинг OOF-остатков ЮФО" loading="lazy" />
               </div>
@@ -595,21 +593,21 @@
               </div>
             </div>
 
-            <div class="callout" style="padding:8px 12px; font-size:12.2px; flex-shrink:0;">
-              <strong>Интерактив:</strong> клик по строке города слева приближает карту к нему; двигайте, масштабируйте колёсиком и переключайте слои (<strong>OSM</strong> / <strong>Топо</strong> / <strong>Светлая</strong>) в правом верхнем углу карты.
+            <div class="callout" style="padding:8px 12px; font-size:clamp(12px, 0.88vw, 13.8px); flex-shrink:0;">
+              <strong>Интерактив</strong> - клик по строке города слева приближает карту к нему; двигайте, масштабируйте колёсиком и переключайте слои (<strong>OSM</strong> / <strong>Топо</strong> / <strong>Светлая</strong>) в правом верхнем углу карты.
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== СЛАЙД 9: КЛАСТЕРИЗАЦИЯ K=5 ==================== -->
-    <section class="slide" data-title="Кластеризация 96 городов ЮФО (K=5)">
+    <!-- ==================== СЛАЙД 9: КЛАСТЕРИЗАЦИЯ K=5 (МАКЕТ СЕТКА 2×3 СВЕРХУ + ГРАФИК СНИЗУ) ==================== -->
+    <section class="slide slide--clusters" data-title="Кластеризация 96 городов ЮФО (K=5)">
       <div class="circuit-strip circuit-strip--subtle"></div>
       <div class="slide-inner">
         <header class="slide-header">
           <div class="slide-header__left">
-            <div class="slide-kicker"><span class="badge-num">09</span> Типология городов ЮФО</div>
+            <div class="slide-kicker"><span class="badge-num">09</span> Этап 2 проверки гипотезы • Типология городов ЮФО</div>
             <h2 class="slide-title">Кластеризация 96 городов ЮФО (K-Means, K = 5)</h2>
           </div>
           <div class="slide-header__brand">
@@ -617,27 +615,22 @@
           </div>
         </header>
 
-        <div class="grid-2-wide-left">
-          <div class="card">
+        <div class="clusters-layout">
+          <div class="card clusters-top-card">
             <div class="toolbar-row">
               <span class="card-title">5 стратегических типов городов округа</span>
               <span class="pill pill--blue mono">Silhouette = 0,314 • DB = 1,17</span>
             </div>
-            <div class="cluster-list" id="clusterList"></div>
+            <div class="clusters-grid-2x3" id="clusterList"></div>
           </div>
 
-          <div style="display:flex; flex-direction:column; gap:12px; min-height:0;">
-            <div class="fig-card" style="flex:1;" data-figure="assets/figures/15_h3_ufo_city_clusters.png" data-caption="Рис. 15. Кластеризация 96 городов ЮФО в пространстве PCA1–PCA2 (K=5)">
-              <div class="fig-card__img-wrap">
-                <img src="assets/figures/15_h3_ufo_city_clusters.png" alt="Кластеры городов ЮФО" loading="lazy" />
-              </div>
-              <div class="fig-card__cap">
-                <span>Рис. 15. Проекция PCA (51,2% дисперсии) и профили кластеров</span>
-                <span class="fig-card__zoom">🔍 Увеличить</span>
-              </div>
+          <div class="fig-card fig-card--panoramic clusters-chart-card" data-figure="assets/figures/15_h3_ufo_city_clusters.png" data-caption="Рис. 15. Типология 96 городов ЮФО - кластеризация K-Means (K=5, PCA)">
+            <div class="fig-card__img-wrap">
+              <img src="assets/figures/15_h3_ufo_city_clusters.png" alt="Кластеры городов ЮФО" loading="lazy" />
             </div>
-            <div class="callout" id="clusterStrategyBox">
-              <strong>Нажмите на кластер слева</strong>, чтобы увидеть детальную управленческую стратегию развития зарядной инфраструктуры для данной группы городов.
+            <div class="fig-card__cap">
+              <span>Рис. 15. Проекция PCA (51,2% дисперсии) и средние профили 5 кластеров ЮФО</span>
+              <span class="fig-card__zoom">🔍 Увеличить</span>
             </div>
           </div>
         </div>
@@ -645,13 +638,13 @@
     </section>
 
     <!-- ==================== СЛАЙД 10: ЛОКАЛЬНЫЙ КЕЙС АГУ (АДЫГЕЯ VS КУБАНЬ) ==================== -->
-    <section class="slide" data-title="Локальный кейс АГУ: Республика Адыгея vs Краснодарский край">
+    <section class="slide slide--adygea" data-title="Локальный кейс АГУ - Республика Адыгея vs Краснодарский край">
       <div class="circuit-strip circuit-strip--subtle"></div>
       <div class="slide-inner">
         <header class="slide-header">
           <div class="slide-header__left">
-            <div class="slide-kicker"><span class="badge-num">10</span> Фокусный кейс АГУ</div>
-            <h2 class="slide-title">Республика Адыгея vs Краснодарский край: естественный эксперимент</h2>
+            <div class="slide-kicker"><span class="badge-num">10</span> Этап 2 проверки гипотезы • Фокусный кейс АГУ</div>
+            <h2 class="slide-title">Республика Адыгея vs Краснодарский край - естественный эксперимент</h2>
           </div>
           <div class="slide-header__brand">
             <img src="assets/brand/agu-logo.png" alt="АГУ" />
@@ -659,54 +652,58 @@
         </header>
 
         <div class="callout">
-          <strong>Равные стартовые условия (единая тарифная зона ПАО «ТНС энерго Кубань»):</strong> тариф <span class="mono">8,31 / 11,70 / 17,84 ₽/кВт·ч</span>, 1-й диапазон <span class="mono">1 200 кВт·ч/мес</span>, <span class="mono">0</span> морозных месяцев, высокая солнечная инсоляция <span class="mono">3,81–3,85 кВт·ч/м²·сут</span> — но разный правовой статус!
+          <strong>Равные стартовые условия (единая тарифная зона ПАО «ТНС энерго Кубань»)</strong> - тариф <span class="mono">8,31 / 11,70 / 17,84 ₽/кВт·ч</span>, 1-й диапазон <span class="mono">1 200 кВт·ч/мес</span>, <span class="mono">0</span> морозных месяцев, высокая солнечная инсоляция <span class="mono">3,81-3,85 кВт·ч/м²·сут</span> - но разный правовой статус!
         </div>
 
         <div class="grid-2-wide-left">
-          <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="col-stack">
             <div class="city-spotlight">
               <div class="spot-box">
                 <div class="spot-box__name">г. Майкоп</div>
-                <div class="spot-box__val" style="color:var(--deficit-red);">0 ЭЗС <span style="font-size:12px; color:var(--muted);">OSM</span></div>
-                <p style="font-size:12px; color:var(--ink-secondary);">143,4 тыс. жит., столица.<br />Прогноз: <span class="mono">0,47</span> (KF) / <span class="mono">0,79</span> (GKF)<br />Умеренный дефицит (<span class="mono">z = −0,64</span>).</p>
+                <div class="spot-box__val" style="color:var(--deficit-red);">0 ЭЗС <span class="spot-box__tag">OSM</span></div>
+                <p>143,4 тыс. жит., столица.<br />Прогноз <span class="mono">0,47</span> (KF) / <span class="mono">0,79</span> (GKF).<br />Умеренный дефицит (<span class="mono">z = −0,64</span>).</p>
               </div>
               <div class="spot-box">
                 <div class="spot-box__name">г. Адыгейск</div>
-                <div class="spot-box__val" style="color:var(--deficit-red);">0 ЭЗС <span style="font-size:12px; color:var(--muted);">OSM</span></div>
-                <p style="font-size:12px; color:var(--ink-secondary);">13,2 тыс. жит., узел М-4 «Дон».<br />Прогноз: <span class="mono">0,56</span> (KF) / <span class="mono">0,51</span> (GKF)<br />Умеренный дефицит (<span class="mono">z = −0,75</span>).</p>
+                <div class="spot-box__val" style="color:var(--deficit-red);">0 ЭЗС <span class="spot-box__tag">OSM</span></div>
+                <p>13,2 тыс. жит., узел М-4 «Дон».<br />Прогноз <span class="mono">0,56</span> (KF) / <span class="mono">0,51</span> (GKF).<br />Умеренный дефицит (<span class="mono">z = −0,75</span>).</p>
               </div>
               <div class="spot-box spot-box--highlight">
                 <div class="spot-box__name">Лаго-Наки (горы)</div>
                 <div class="spot-box__val" style="color:var(--ev-green);">4 DC ЭЗС</div>
-                <p style="font-size:12px; color:var(--ink-secondary);">Майкопский р-н (35–41 км).<br />Все 4 — быстрые (<span class="mono">CCS2+CHAdeMO</span>).<br />Туристический феномен!</p>
+                <p>Майкопский р-н (35-41 км).<br />Все 4 - быстрые (<span class="mono">CCS2+CHAdeMO</span>).<br />Туристический феномен!</p>
               </div>
             </div>
 
-            <div class="card" style="flex:1;">
+            <div class="card adygea-compare-card" style="flex:1;">
               <div class="card-title">
                 <span>Почему возникает разрыв с Краснодарским краем (50 ЭЗС в OSM)?</span>
-                <span class="pill pill--amber">Индекс права: 0,33 vs 0,83</span>
+                <span class="pill pill--amber">Индекс права 0,33 vs 0,83</span>
               </div>
-              <div class="vs-grid" style="font-size:12.6px;">
-                <div style="background:var(--surface-alt); padding:10px; border-radius:8px; border:1px solid var(--border);">
-                  <strong style="color:var(--agu-crimson);">Республика Адыгея (4 ЭЗС, 100% DC):</strong><br />
-                  • <strong>Налог на ЭМ:</strong> нет льготы (общие основания).<br />
-                  • <strong>Программа 3835-р:</strong> только 2-я волна расширения.<br />
-                  • <strong>Агломерация:</strong> спрос западной части перетягивается на ЭЗС Краснодара и МФЗ трассы М-4.<br />
-                  • <strong>Вывод:</strong> внутригородская сеть в Майкопе и Адыгейске отстаёт от туристического кластера Лаго-Наки.
+              <div class="vs-grid adygea-vs-boxes">
+                <div class="adygea-box adygea-box--ra">
+                  <strong class="adygea-box__head">Республика Адыгея (4 ЭЗС, 100% DC)</strong>
+                  <ul>
+                    <li><strong>Налог на ЭМ</strong> - нет льготы (общие основания).</li>
+                    <li><strong>Программа 3835-р</strong> - только 2-я волна расширения.</li>
+                    <li><strong>Агломерация</strong> - спрос запада республики перетягивается на Краснодар и М-4.</li>
+                    <li><strong>Вывод</strong> - городская сеть отстаёт от кластера Лаго-Наки.</li>
+                  </ul>
                 </div>
-                <div style="background:#f0f7ff; padding:10px; border-radius:8px; border:1px solid #bfd6ec;">
-                  <strong style="color:var(--agu-blue);">Краснодарский край (50 ЭЗС в OSM; ~492 по 2Chargers):</strong><br />
-                  • <strong>Налог на ЭМ:</strong> 0 ₽ до 150 л.с. + бесплатная парковка (Сочи, Краснодар).<br />
-                  • <strong>Программа 3835-р:</strong> 1-я волна 2022 г. + прямой коридор М-4.<br />
-                  • <strong>Лидеры профицита:</strong> Сочи (<span class="mono">8</span> ЭЗС, <span class="mono">z = +2,77</span>), Анапа (<span class="mono">5</span>, <span class="mono">+2,18</span>), Краснодар (<span class="mono">9</span>, <span class="mono">+0,37</span>).
+                <div class="adygea-box adygea-box--kk">
+                  <strong class="adygea-box__head">Краснодарский край (50 ЭЗС в OSM; ~492 по 2Chargers)</strong>
+                  <ul>
+                    <li><strong>Налог на ЭМ</strong> - 0 ₽ до 150 л.с. + бесплатная парковка (Сочи, Краснодар).</li>
+                    <li><strong>Программа 3835-р</strong> - 1-я волна 2022 г. + прямой коридор М-4.</li>
+                    <li><strong>Лидеры профицита</strong> - Сочи (<span class="mono">8</span>, <span class="mono">z = +2,77</span>), Анапа (<span class="mono">5</span>, <span class="mono">+2,18</span>), Краснодар (<span class="mono">9</span>, <span class="mono">+0,37</span>).</li>
+                  </ul>
                 </div>
               </div>
             </div>
           </div>
 
           <div class="col-stack">
-            <div class="fig-card" style="flex:1;" data-figure="assets/figures/06_adygea_vs_krasnodar_case.png" data-caption="Рис. 6. Контрастный кейс: Республика Адыгея vs Краснодарский край">
+            <div class="fig-card" style="flex:1;" data-figure="assets/figures/06_adygea_vs_krasnodar_case.png" data-caption="Рис. 6. Контрастный кейс - Республика Адыгея vs Краснодарский край">
               <div class="fig-card__img-wrap">
                 <img src="assets/figures/06_adygea_vs_krasnodar_case.png" alt="Кейс Адыгея vs Краснодарский край" loading="lazy" />
               </div>
@@ -715,9 +712,9 @@
                 <span class="fig-card__zoom">🔍 Увеличить</span>
               </div>
             </div>
-            <div class="card card--tint" style="flex-shrink:0;">
+            <div class="card card--tint adygea-conclusion" style="flex-shrink:0;">
               <div class="card-title"><span>Главный вывод кейса АГУ</span><span class="pill pill--blue">Квазиэксперимент</span></div>
-              <p style="font-size:12.4px; color:var(--ink-secondary); line-height:1.4;">
+              <p>
                 При <strong>одинаковом тарифе 8,31 ₽</strong> и климате разница в индексе правовых стимулов (<span class="mono">0,33 vs 0,83</span>) и раннем входе в <strong>3835-р</strong> создаёт 12-кратный разрыв по сети ЭЗС. При этом <strong>4 DC-станции в Лаго-Наки</strong> доказывают наличие туристического спроса.
               </p>
             </div>
@@ -751,7 +748,7 @@
                 <span class="rec-num">1</span>
                 <div>
                   <h4>Расширить перечень № 3835-р на Астрахань и Калмыкию</h4>
-                  <p>Астрахань — абсолютный лидер дефицита в ЮФО (<span class="mono">z = −1,92</span>), Элиста — <span class="mono">z = −0,74</span>. Прямое субсидирование быстрых DC-ЭЗС (SHAP #3) даст максимальный эффект.</p>
+                  <p>Астрахань - абсолютный лидер дефицита в ЮФО (<span class="mono">z = −1,92</span>), Элиста - <span class="mono">z = −0,74</span>. Прямое субсидирование быстрых DC-ЭЗС (SHAP #3) даст максимальный эффект.</p>
                 </div>
               </li>
               <li class="rec-item">
@@ -765,7 +762,7 @@
                 <span class="rec-num">3</span>
                 <div>
                   <h4>Реформировать неэффективный лимит налога ≤ 150 л.с.</h4>
-                  <p>Поднять порог минимум до <strong>250 л.с.</strong> либо установить 0 ₽ на 1 ЭМ в семье (тест Манна–Уитни <span class="mono">p = 0,164</span> доказал неэффективность ≤ 150 л.с.), синхронизируя с СП МЧС <span class="mono">551.1311500.2026</span> по паркингам МКД.</p>
+                  <p>Поднять порог минимум до <strong>250 л.с.</strong> либо установить 0 ₽ на 1 ЭМ в семье (тест Манна-Уитни <span class="mono">p = 0,164</span> доказал неэффективность ≤ 150 л.с.), синхронизируя с СП МЧС <span class="mono">551.1311500.2026</span> по паркингам МКД.</p>
                 </div>
               </li>
             </ul>
@@ -805,14 +802,14 @@
     </section>
 
     <!-- ==================== СЛАЙД 12: ИТОГИ И QR ==================== -->
-    <section class="slide slide--dark" data-title="Итоги проверки H1–H4, GitHub и PDF-отчёт">
+    <section class="slide slide--dark" data-title="Итоги проверки гипотезы, GitHub, PDF и игра">
       <div class="circuit-strip"></div>
       <div class="slide-inner">
         <div class="hero-topbar">
           <div class="brand-lockup">
             <img src="assets/brand/agu-logo-white.png" alt="АГУ" class="brand-lockup__agu" />
             <span class="brand-lockup__x" aria-hidden="true">×</span>
-            <img src="assets/brand/goyda-logo-white.png" alt="Цифровая студия гойда" class="brand-lockup__goyda" />
+            <img src="assets/brand/goyda-logo-white.png" alt="Цифровая студия ГОЙДА" class="brand-lockup__goyda" />
           </div>
           <div class="hero-dept">
             <strong>Итоги исследования • Учебная практика АГУ (2026)</strong><br />
@@ -822,59 +819,59 @@
 
         <div class="final-grid">
           <div class="summary-hyp-list">
-            <h2 style="font-family:var(--font-display); font-size:26px; font-weight:800; margin-bottom:2px;">
-              Итоги проверки гипотез H1–H4
+            <h2 style="font-family:var(--font-display); font-size:clamp(22px, 2vw, 30px); font-weight:800; margin-bottom:2px;">
+              Итоги проверки главной гипотезы
             </h2>
 
             <div class="summary-hyp">
               <div class="summary-hyp__top">
-                <span class="summary-hyp__title">H1: Право и экономика важнее энергетики и климата</span>
+                <span class="summary-hyp__title">Главная гипотеза - право и экономика важнее энергетики и климата</span>
                 <span class="pill pill--green">Подтверждена</span>
               </div>
-              <p>Суммарный SHAP экономики (<span class="mono">18,09%</span>) и права (<span class="mono">8,30%</span>) = <strong>26,39%</strong> — в <strong>2,22×</strong> выше энергетики и климата (<span class="mono">11,91%</span>). Рост <span class="mono">R²</span> с <span class="mono">0,372</span> до <span class="mono">0,748</span>.</p>
+              <p>Суммарный SHAP экономики (<span class="mono">18,09%</span>) и права (<span class="mono">8,30%</span>) = <strong>26,39%</strong> - в <strong>2,22×</strong> выше энергетики и климата (<span class="mono">11,91%</span>). Рост <span class="mono">R²</span> с <span class="mono">0,372</span> до <span class="mono">0,748</span>.</p>
             </div>
 
             <div class="summary-hyp">
               <div class="summary-hyp__top">
-                <span class="summary-hyp__title">H2: Федеральные субсидии 3835-р эффективнее налоговой льготы</span>
-                <span class="pill pill--green">Подтверждена</span>
+                <span class="summary-hyp__title">Этап 1 - федеральные субсидии 3835-р эффективнее налоговой льготы</span>
+                <span class="pill pill--green">Подтверждено</span>
               </div>
-              <p><span class="mono">pilot_3835r_wave</span> — <strong>3-й признак из 37</strong> (<span class="mono">p = 0,00023</span>, PDP <span class="mono">+24,1%</span>), в <strong>3,1×</strong> сильнее налога; частичная льгота ≤ 150 л.с. статистически не значима (<span class="mono">p = 0,164</span>).</p>
+              <p><span class="mono">pilot_3835r_wave</span> - <strong>3-й признак из 37</strong> (<span class="mono">p = 0,00023</span>, PDP <span class="mono">+24,1%</span>), в <strong>3,1×</strong> сильнее налога; частичная льгота ≤ 150 л.с. статистически не значима (<span class="mono">p = 0,164</span>).</p>
             </div>
 
             <div class="summary-hyp">
               <div class="summary-hyp__top">
-                <span class="summary-hyp__title">H3: Поляризация и недоинвестированные города ЮФО</span>
-                <span class="pill pill--green">Подтверждена</span>
+                <span class="summary-hyp__title">Этап 2 - поляризация ЮФО, кластеры K=5 и кейс Адыгеи</span>
+                <span class="pill pill--green">Подтверждено</span>
               </div>
-              <p>Выявлены 6 городов сильного дефицита (Астрахань <span class="mono">z = −1,92</span>, Ростов <span class="mono">−1,50</span>) и умеренный дефицит в Майкопе (<span class="mono">−0,64</span>) / Адыгейске (<span class="mono">−0,75</span>) при 4 DC-ЭЗС в Лаго-Наки; выделены 5 кластеров ЮФО.</p>
+              <p>Выявлены 6 городов сильного дефицита (Астрахань <span class="mono">z = −1,92</span>, Ростов <span class="mono">−1,50</span>) и умеренный дефицит в Майкопе (<span class="mono">−0,64</span>) и Адыгейске (<span class="mono">−0,75</span>) при 4 DC-ЭЗС в Лаго-Наки.</p>
             </div>
 
             <div class="summary-hyp">
               <div class="summary-hyp__top">
-                <span class="summary-hyp__title">H4: Мета-ансамбль 6 нейросетей превосходит одиночные модели</span>
-                <span class="pill pill--amber">Частично подтверждена</span>
+                <span class="summary-hyp__title">Этап 3 - 6 самостоятельных моделей ИИ и 3 мета-ансамбля</span>
+                <span class="pill pill--amber">Успешно реализовано</span>
               </div>
-              <p><strong>RidgeCV Stacking</strong> победил все 6 ИИ по <span class="mono">MAE</span> (<span class="mono">0,4119 / 0,4843</span>) и <span class="mono">MedAE</span> (<span class="mono">0,2754 / 0,3411</span>); по <span class="mono">RMSE</span> — честный паритет с Gemini/Claude и защита от деградации на новых регионах.</p>
+              <p><strong>RidgeCV Stacking</strong> победил все 6 моделей по <span class="mono">MAE</span> (<span class="mono">0,4119 / 0,4843</span>) и <span class="mono">MedAE</span> (<span class="mono">0,2754 / 0,3411</span>); по <span class="mono">RMSE</span> - паритет с Gemini/Claude и защита на новых регионах.</p>
             </div>
           </div>
 
           <div class="qr-card">
             <img src="assets/brand/qr-github.svg" alt="QR-код GitHub репозитория" />
             <div>
-              <div style="font-family:var(--font-display); font-weight:800; font-size:17px;">Репозиторий и PDF-отчёт</div>
-              <div style="font-size:12px; color:#cbd5e1; margin-top:3px;">Код, 4 ноутбука, 15 графиков 300 DPI и отчёт по ГОСТ (43 с.)</div>
+              <div style="font-family:var(--font-display); font-weight:800; font-size:clamp(16px, 1.25vw, 19px);">Репозиторий и PDF-отчёт</div>
+              <div style="font-size:clamp(11.5px, 0.85vw, 13px); color:#cbd5e1; margin-top:3px;">Код, 4 ноутбука, 15 графиков 300 DPI и отчёт по ГОСТ</div>
             </div>
             <a class="btn-link btn-link--primary" href="https://github.com/Cossacken/agu_env_infrastructure_sfd_2026" target="_blank" rel="noopener noreferrer">
               ↗ Открыть GitHub-репозиторий
             </a>
             <a class="btn-link btn-link--outline" id="pdfReportLink" href="https://github.com/Cossacken/agu_env_infrastructure_sfd_2026/blob/main/report/report.pdf" target="_blank" rel="noopener noreferrer">
-              📄 Отчёт по ГОСТ (PDF, 43 с.)
+              📄 Отчёт по ГОСТ (PDF)
             </a>
             <button type="button" class="btn-link btn-link--game" id="openGameBtn">
-              🎮 Запустить игру: EV Hill Climb
+              🎮 Запустить игру EV Hill Climb
             </button>
-            <div style="font-size:12.5px; color:#7dd3fc; font-weight:600; margin-top:2px;">
+            <div style="font-size:clamp(12px, 0.9vw, 14px); color:#7dd3fc; font-weight:600; margin-top:2px;">
               Спасибо за внимание! Готов ответить на вопросы.
             </div>
           </div>
@@ -887,7 +884,7 @@
   <!-- Нижняя панель управления для защиты -->
   <nav class="nav-dock" aria-label="Навигация по презентации">
     <div class="dock-brand">
-      <button type="button" class="mascot-btn" id="mascotBtn" title="Цифровая студия ГОЙДА — нажмите на талисман">
+      <button type="button" class="mascot-btn" id="mascotBtn" title="Цифровая студия ГОЙДА - нажмите на талисман">
         <img src="assets/brand/goyda-cat-closed.png" alt="Маскот студии" id="mascotImg" />
         <span>АГУ × ГОЙДА</span>
       </button>
@@ -940,7 +937,7 @@
   <div class="modal-backdrop" id="gameModal" role="dialog" aria-modal="true" aria-label="Браузерная игра EV Hill Climb">
     <div class="modal-box modal-box--game">
       <div class="modal-head">
-        <span>🎮 EV Hill Climb <span class="game-controls-hint">(→ / D — газ • ← / A — тормоз)</span></span>
+        <span>🎮 EV Hill Climb <span class="game-controls-hint">(→ / D - газ • ← / A - тормоз)</span></span>
         <div style="display:flex; align-items:center; gap:8px;">
           <a class="dock-btn" href="game/index.html" target="_blank" rel="noopener noreferrer" style="text-decoration:none; font-size:12px;">↗ В новой вкладке</a>
           <button type="button" class="modal-close" id="closeGameBtn" aria-label="Закрыть игру">×</button>
@@ -953,7 +950,7 @@
   </div>
 
   <script src="assets/vendor/leaflet/leaflet.js"></script>
-  <script src="data.js?v=7"></script>
-  <script src="app.js?v=7"></script>
+  <script src="data.js?v=8"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>
