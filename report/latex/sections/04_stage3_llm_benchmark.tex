@@ -1,0 +1,89 @@
+% =============================================================================
+% Раздел 4. Этап 3 — Шесть самостоятельных моделей ИИ и три мета-ансамбля
+% =============================================================================
+
+\section{Построение моделей шести нейросетей и мета-ансамблей (Этап~3)}
+\label{sec:stage3_llm}
+
+\subsection{Единый протокол валидации, архитектуры ИИ и мета-ансамбли}
+\label{sec:stage3_llm:design}
+
+На \textbf{Этапе~3}, чтобы исключить субъективность выбора одного алгоритма при проверке главной гипотезы и расчёте OOF-остатков ЮФО, шесть независимых нейросетей — \textbf{Gemini, Claude, DeepSeek, GPT, GigaChat, Kimi} — получили единый промпт-бриф (\texttt{ai/benchmark\_prompt.md}) и одинаковые 37 чистых признаков. Все модели оценивались на едином стенде \texttt{src/benchmark\_eval.py} (\texttt{RANDOM\_STATE = 42}, отсечение $\hat{y}_i \ge 0$) в двойном протоколе: случайный \texttt{KFold(5)} и строгий пространственный \texttt{GroupKFold(5)} по полю \texttt{region\_name}, исключающий утечку региональных профилей. Качество измерялось по метрикам $\mathrm{RMSE}$, $\mathrm{MAE}$, $\mathrm{MedAE}$ и $R^2$:
+\begin{gather}
+\label{eq:metrics}
+\mathrm{RMSE} = \sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i - \hat{y}_i)^2}, \qquad \mathrm{MAE} = \frac{1}{n}\sum_{i=1}^{n}|y_i - \hat{y}_i|, \\
+\label{eq:r2_hurdle}
+R^2 = 1 - \frac{\sum_{i=1}^{n}(y_i - \hat{y}_i)^2}{\sum_{i=1}^{n}(y_i - \bar{y})^2}, \qquad \hat{y}_{\text{hurdle}}(\mathbf{x}) = \hat{P}(y > 0 \mid \mathbf{x}) \cdot \hat{E}\bigl[y \mid y > 0, \mathbf{x}\bigr],
+\end{gather}
+\noindent где $y_i, \hat{y}_i$ — фактическое и вневыборочное (OOF) значения ($n = 399$, $\mathrm{MedAE} = \operatorname*{median}_i|y_i - \hat{y}_i|$);
+$\hat{P}(y > 0 \mid \mathbf{x})$ и $\hat{E}[y \mid y > 0, \mathbf{x}]$ — этапы классификации и условной регрессии барьерной модели Крэгга~\cite{cragg_1971}, к которой \textbf{независимо пришли все шесть нейросетей} для борьбы с 54,4\% нулей.
+
+Реализации шести ИИ (\texttt{src/models/model\_*.py}) различались регуляризацией и FE: \textbf{Gemini} — гибрид прямой и hurdle CatBoost (\texttt{depth=4, L2}); \textbf{Claude} — \texttt{HurdleBlend} (CatBoost + ExtraTrees + Hurdle $\ge\ln 2$ + RidgeCV) без \texttt{lat}/\texttt{lon} с винзоризацией 1–99\%; \textbf{DeepSeek} — \texttt{LogReg}/\texttt{Ridge} + \texttt{LightGBM}; \textbf{GPT} — $0{,}75\,\text{CatBoost} + 0{,}25\,\text{ExtraTrees}$ (исправлена 1 строка наследования \texttt{TransformerMixin}); \textbf{GigaChat} — сверхбыстрый (0,38~с) \texttt{LogReg} $\times$ (\texttt{ElasticNet} + \texttt{LGBM}); \textbf{Kimi} — 50\% Hurdle + 50\% (\texttt{LGBM} + \texttt{CatBoost} + \texttt{Huber}). Поверх OOF-прогнозов построены три мета-ансамбля строго на train-фолдах: \texttt{Simple Blend} ($1/6$), \texttt{RidgeCV Stacking}~\cite{wolpert_1992} и \texttt{Weighted Blend + L2} ($\lambda = 0,05$, листинг~\ref{lst:ensemble}):
+\begin{equation}
+\label{eq:wblend}
+\mathbf{w}^* = \arg\min_{w_k \ge 0,\; \sum w_k = 1} \left[\frac{1}{|T|}\sum_{i\in T}\Bigl(y_i - \sum_{k=1}^{6} w_k \hat{y}_{ik}\Bigr)^2 + \lambda \sum_{k=1}^{6}\Bigl(w_k - \frac{1}{6}\Bigr)^2\right].
+\end{equation}
+
+\begin{lstlisting}[caption={Оптимизация весов мета-ансамбля на симплексе с $L_2$-сжатием (\texttt{src/run\_ensemble\_and\_hypotheses.py})},label={lst:ensemble}]
+def _fit_simplex_weights(P_tr: np.ndarray, y_tr: np.ndarray,
+                         l2_shrink: float = 0.05) -> np.ndarray:
+    """Подбирает неотрицательные веса (sum=1) с L2-сжатием к 1/K."""
+    k = P_tr.shape[1]
+    w0 = np.full(k, 1.0 / k, dtype=float)
+    def loss(w):
+        diff = y_tr - P_tr @ w
+        return float(np.mean(diff * diff) + l2_shrink * np.sum((w - w0) ** 2))
+    def grad(w):
+        return (-2.0 / len(y_tr)) * (P_tr.T @ (y_tr - P_tr @ w)) + 2.0 * l2_shrink * (w - w0)
+    res = minimize(loss, w0, jac=grad, method="SLSQP", bounds=[(0.0, 1.0)] * k,
+                   constraints=[{"type": "eq", "fun": lambda w: np.sum(w) - 1.0}])
+    w = np.clip(res.x, 0.0, 1.0)
+    return w / np.sum(w)
+\end{lstlisting}
+
+\subsection{Результаты бенчмарка, бутстрэп-тест и устойчивость ансамбля}
+\label{sec:stage3_llm:results}
+
+Сводные метрики шести одиночных моделей и трёх мета-ансамблей представлены в таблице~\ref{tab:benchmark} и на рисунке~\ref{fig:benchmark_comp} (матрица корреляции ошибок и график перераспределения весов — в репозитории, \texttt{outputs/figures/10}, \texttt{notebooks/03\_*.ipynb}).
+
+\begin{table}[H]
+\centering
+\caption{Сравнительный бенчмарк шести самостоятельных моделей ИИ и трёх мета-ансамблей (Этап 3, 399 городов РФ)}
+\label{tab:benchmark}
+\singlespacing
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}L{3.5cm}C{1.3cm}C{1.3cm}C{1.3cm}C{1.3cm}C{1.3cm}C{1.3cm}C{1.3cm}C{1.1cm}@{}}
+\toprule
+\rowcolor{tblhead}
+\multirow{2}{*}{\textbf{Модель / Мета-ансамбль}} & \multicolumn{4}{c}{\textbf{\texttt{KFold(5)}}} & \multicolumn{3}{c}{\textbf{\texttt{GroupKFold(5)}}} & \textbf{Время,} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-8}
+\rowcolor{tblhead}
+& \textbf{RMSE} & \textbf{MAE} & \textbf{$R^2$} & \textbf{MedAE} & \textbf{RMSE} & \textbf{MAE} & \textbf{$R^2$} & \textbf{с} \\
+\midrule
+\textbf{Gemini} & \textbf{0,5934} & 0,4231 & \textbf{0,7481} & 0,2999 & 0,6678 & 0,4914 & 0,6809 & 11,08 \\
+\textbf{Ensemble: RidgeCV Stacking} & 0,5970 & \textbf{0,4119} & 0,7450 & \textbf{0,2754} & 0,6701 & \textbf{0,4843} & 0,6787 & 0,05 \\
+\textbf{Claude} & 0,5974 & 0,4258 & 0,7446 & 0,3156 & \textbf{0,6610} & 0,4889 & \textbf{0,6874} & 17,18 \\
+\textbf{Ensemble: Weighted Blend} & 0,5974 & 0,4230 & 0,7446 & 0,2865 & 0,6660 & 0,4951 & 0,6826 & 0,05 \\
+\textbf{Ensemble: Simple Blend} & 0,5985 & 0,4297 & 0,7437 & 0,3066 & 0,6654 & 0,4949 & 0,6832 & 0,05 \\
+DeepSeek & 0,6089 & 0,4155 & 0,7347 & 0,2952 & 0,7595 & 0,5258 & 0,5873 & 1,28 \\
+GPT & 0,6199 & 0,4492 & 0,7250 & 0,3145 & 0,6824 & 0,5062 & 0,6668 & 19,83 \\
+GigaChat & 0,6433 & 0,4777 & 0,7039 & 0,3497 & 0,7052 & 0,5336 & 0,6442 & 0,38 \\
+Kimi & 0,6479 & 0,4321 & 0,6996 & 0,2869 & 0,6851 & 0,4976 & 0,6642 & 9,78 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth]{09_llm_benchmark_comparison.png}
+  \caption{Этап 3: сравнение шести самостоятельных моделей ИИ и трёх мета-ансамблей по ошибкам RMSE, MAE и MedAE}
+  \label{fig:benchmark_comp}
+\end{figure}
+
+Итоги Этапа~3 подтверждают высокую надёжность построенного ансамбля:
+\begin{itemize}
+  \item \textbf{Лидерство по MAE и MedAE:} \texttt{RidgeCV Stacking} превзошёл \textbf{все шесть одиночных моделей} по \texttt{MAE} (0,4119 / 0,4843) и \texttt{MedAE} (0,2754 / 0,3411) на обоих протоколах валидации, снизив разброс $R^2$ по фолдам ($\mathrm{std} = 0,0447$ против 0,0506 у Gemini);
+  \item \textbf{Статистическое превосходство по бутстрэпу (10\,000 выборок):} \texttt{Weighted Blend} значимо обыгрывает по \texttt{RMSE} модели GPT ($p = 0,0081$), GigaChat ($p = 0,0002$) и Kimi ($p = 0,0181$) на \texttt{KFold}, а на пространственном \texttt{GroupKFold} — DeepSeek ($p < 0,0001$, выигрыш $+0,0935$), GigaChat ($p = 0,0053$) и Kimi ($p = 0,0086$). С одиночными лидерами (Gemini на \texttt{KFold} и Claude на \texttt{GroupKFold} за счёт отказа от \texttt{lat}/\texttt{lon}) зафиксирован статистический паритет ($p_{\text{boot}} = 0,39\text{--}0,81$), объясняемый тождеством Крога–Ведельсбю~\cite{krogh_1995}: из-за конвергенции лидеров к hurdle-CatBoost их ошибки коррелируют на уровне $r = 0,972\text{--}0,981$;
+  \item \textbf{Защита от пространственной деградации:} при переходе к \texttt{GroupKFold} оптимизатор весов автоматически снизил долю неустойчивой модели DeepSeek с 28,9\% до 2,5\%, перераспределив веса на стабильные Claude (24,7\%), GPT (20,1\%) и Kimi (19,2\%), что гарантирует надёжность OOF-остатков ЮФО.
+\end{itemize}

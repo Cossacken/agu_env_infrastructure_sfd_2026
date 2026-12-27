@@ -1,6 +1,7 @@
 %% -*- coding: utf-8 -*-
 %% Полный академический отчёт по учебной практике АГУ (Тема № 3)
 %% Оформление: ГОСТ 7.32-2017, ГОСТ Р 7.0.100-2018, ГОСТ Р 7.0.5-2008
+%% Версия после предзащиты: 1 главная гипотеза + 3 этапа проверки (20–25 с.)
 %% Сборка: xelatex Work.tex (два прохода) -> Copy-Item Work.pdf ..\report.pdf
 
 \documentclass[a4paper,14pt]{extarticle}
@@ -14,14 +15,13 @@
 % Структурные элементы: РЕФЕРАТ, СОДЕРЖАНИЕ, ПЕРЕЧЕНЬ СОКРАЩЕНИЙ, ВВЕДЕНИЕ
 \input{sections/00_frontmatter}
 
-% Основная часть (Разделы 1–5)
-\input{sections/01_problem_and_sources}
-\input{sections/02_dataset_and_eda}
-\input{sections/03_llm_benchmark_and_ensemble}
-\input{sections/04_shap_ablation_hypotheses}
-\input{sections/05_ufo_analysis_and_recommendations}
+% Основная часть (Разделы 1–4)
+\input{sections/01_problem_sources_eda}
+\input{sections/02_hypothesis_and_stage1_legal}
+\input{sections/03_stage2_ufo_and_recs}
+\input{sections/04_stage3_llm_benchmark}
 
 % ЗАКЛЮЧЕНИЕ и СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ
-\input{sections/06_conclusion_and_refs}
+\input{sections/05_conclusion_and_refs}
 
 \end{document}
